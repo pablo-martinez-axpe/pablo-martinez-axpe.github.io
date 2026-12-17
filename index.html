@@ -9,37 +9,70 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Inter:wght@400&family=Azeret+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="portada.css">
 </head>
 <body>
 
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header class="barra">
-  <div class="barra__interior">
-    <a class="barra__nombre" href="#">Pablo Martínez Axpe</a>
-    <nav class="barra__nav" aria-label="Principal">
-      <a href="#proyectos" class="solo-escritorio">Proyectos</a>
-      <a href="#sobre-mi" class="solo-escritorio">Sobre mí</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-  </div>
+<header class="fg-bar">
+  <a class="fg-bar__name" href="#inicio">pablo.axpe</a>
+  <nav class="fg-bar__nav" aria-label="Principal">
+    <a href="#proyectos">1 proyectos</a>
+    <a href="#sobre-mi">2 sobre mí</a>
+    <a href="#contacto">3 contacto</a>
+  </nav>
+  <span class="fg-bar__sp"></span>
+  <button type="button" class="fg-bar__mute" id="mute" aria-pressed="false" hidden>♪ Silenciar</button>
+  <span class="fg-bar__status" id="fg-status">Buscando prácticas de UX · enero–junio 2027</span>
+  <span class="fg-bar__clock" id="fg-clock" aria-hidden="true"></span>
 </header>
 
-<main id="contenido">
+<!-- ====== Portada: el fotograma ====== -->
+<section class="fg" id="inicio" aria-label="Portada">
+  <div class="fg-perfs fg-perfs--a" aria-hidden="true"></div>
+  <div class="fg-rebate fg-rebate--a" aria-hidden="true"><span>KODAK 400</span><span>▸ 12A</span><span>12</span></div>
 
-  <!-- ====== Portada ====== -->
-  <section class="portada">
-    <h1 class="portada__frase">
-      Vengo de construir herramientas de gestión que otros usan en su trabajo
-      todos los días. Ahora estudio para ser quien las diseña.
-    </h1>
-    <p class="portada__credenciales">
-      Máster en Experiencia de Usuario · UDIT<br>
-      Ingeniero Informático · Deusto
-    </p>
-    <p class="portada__estado">Buscando prácticas de UX · enero–junio 2027</p>
-  </section>
+  <div class="fg-ventana">
+    <div class="fg-velo fg-velo--a" aria-hidden="true"></div>
+    <div class="fg-velo fg-velo--b" aria-hidden="true"></div>
+
+    <div class="fg-contenido">
+      <button type="button" class="av" id="av" aria-pressed="false" aria-label="Avatar de Pablo. Pulsa para activar el modo música">
+        <span class="av-cabeza"><span class="av-tilt" id="av-tilt">
+          <img src="imagenes/avatar/cara.webp" alt="">
+          <span class="av-ojos"><img class="av-iris" id="av-iris" src="imagenes/avatar/iris.webp" alt=""></span>
+          <span class="av-parp" id="av-parp"></span>
+          <span class="av-boca" id="av-boca"></span>
+          <img class="av-airpods" src="imagenes/avatar/airpods.webp" alt="">
+          <img class="av-ver" src="imagenes/avatar/gafas-ver.webp" alt="">
+          <img class="av-sol" src="imagenes/avatar/gafas-sol.webp" alt="">
+        </span></span>
+      </button>
+
+      <div>
+        <h1>Vengo de construir herramientas de gestión que otros usan en su trabajo todos los días. Ahora estudio para ser quien las diseña.</h1>
+        <p class="fg-cred">Máster en Experiencia de Usuario · UDIT<br>Ingeniero Informático · Deusto</p>
+        <p class="fg-estado-movil">Buscando prácticas de UX · enero–junio 2027</p>
+      </div>
+
+      <ul class="fg-proyectos" aria-label="Proyectos">
+        <li><a href="#proyectos"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span>Setsuna Studio</a></li>
+        <li><a href="#proyectos"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span>Mudarse en Madrid</a></li>
+        <li><a href="#proyectos"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span>Reto climático</a></li>
+      </ul>
+    </div>
+
+    <div class="fg-escaneo" id="fg-escaneo" aria-hidden="true"></div>
+  </div>
+
+  <div class="fg-rebate fg-rebate--b" aria-hidden="true"><span>13</span><span>▸ 13A</span><span>KODAK 400</span></div>
+  <div class="fg-perfs fg-perfs--b" aria-hidden="true"></div>
+</section>
+
+<main id="contenido">
 
   <!-- ====== Proyectos ====== -->
   <section class="seccion" id="proyectos">
@@ -176,5 +209,7 @@
 </main>
 
 <script src="main.js"></script>
+<script src="portada.js"></script>
+<script src="avatar.js"></script>
 </body>
 </html>

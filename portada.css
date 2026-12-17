@@ -1,0 +1,294 @@
+/* =========================================================
+   Portada · el fotograma
+   La película entra en el ordenador: barra de sistema arriba,
+   fotograma oscuro con perforaciones y velado, y el avatar dentro.
+   Todo va con el prefijo fg- para no chocar con styles.css.
+   ========================================================= */
+
+:root {
+  --fg-tinta:  #E8912F;   /* naranja película: rotulación y estado */
+  --fg-velo-1: #E2531B;
+  --fg-velo-2: #F3A33A;
+  --fg-base:   #0f0d0b;   /* el borde de la película */
+  --fg-ventana:#1e1a17;
+  --fg-perfo:  #2b2622;
+  --fg-texto:  #f4f1ec;
+  --fg-suave:  #b5aca2;
+  --fg-gris:   #a39a90;
+  --fg-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+}
+
+/* ---------- Barra de sistema ---------- */
+
+.fg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  background: #1a1714;
+  color: #e8e2d8;
+  font-family: var(--fg-mono);
+  font-size: 13px;
+  line-height: 1;
+}
+.fg-bar a { color: var(--fg-gris); text-decoration: none; padding: 14px 0; }
+.fg-bar a:hover { color: var(--fg-texto); }
+.fg-bar__name { color: var(--fg-texto) !important; font-weight: 500; }
+.fg-bar__nav { display: flex; gap: 22px; }
+.fg-bar__sp { flex: 1; }
+.fg-bar__status { color: var(--fg-tinta); white-space: nowrap; }
+.fg-bar__clock { color: var(--fg-gris); white-space: nowrap; }
+.fg-bar__mute {
+  font: inherit;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 1px solid var(--fg-tinta);
+  background: none;
+  color: var(--fg-tinta);
+  cursor: pointer;
+}
+.fg-bar__mute[hidden] { display: none; }
+
+.fg-bar :focus-visible,
+.fg :focus-visible { outline-color: var(--fg-tinta); }
+
+/* ---------- El fotograma ---------- */
+
+.fg {
+  position: relative;
+  height: calc(100svh - 44px);
+  min-height: 620px;
+  background: var(--fg-base);
+  color: var(--fg-texto);
+  font-family: var(--fg-mono);
+  overflow: hidden;
+}
+
+.fg-perfs {
+  position: absolute;
+  left: 0; right: 0;
+  height: 14px;
+  display: flex;
+  justify-content: space-around;
+}
+.fg-perfs i { flex: none; width: 22px; height: 14px; border-radius: 3px; background: var(--fg-perfo); }
+.fg-perfs--a { top: 12px; }
+.fg-perfs--b { bottom: 24px; }
+
+.fg-rebate {
+  position: absolute;
+  left: 40px; right: 40px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--fg-tinta);
+}
+.fg-rebate--a { top: 34px; }
+.fg-rebate--b { bottom: 46px; }
+
+.fg-ventana {
+  position: absolute;
+  top: 56px; bottom: 64px; left: 24px; right: 24px;
+  border-radius: 14px;
+  background: var(--fg-ventana);
+  overflow: hidden;
+}
+
+/* Velado de luz: dos manchas que respiran */
+.fg-velo {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: fg-respira 3s ease-in-out infinite;
+}
+.fg-velo--a {
+  left: -14vw; top: -20vh;
+  width: 48vw; height: 48vw;
+  background: radial-gradient(closest-side, var(--fg-velo-1), transparent);
+}
+.fg-velo--b {
+  right: -12vw; bottom: -18vh;
+  width: 34vw; height: 34vw;
+  background: radial-gradient(closest-side, var(--fg-velo-2), transparent);
+  animation-delay: -1.5s;
+}
+@keyframes fg-respira {
+  0%, 100% { opacity: .25; transform: scale(.8); }
+  50%      { opacity: 1;   transform: scale(1.35); }
+}
+
+.fg-contenido {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 28px;
+  text-align: center;
+}
+
+.fg h1 {
+  max-width: 680px;
+  font-size: clamp(16px, 1.6vw, 22px);
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--fg-texto);
+}
+.fg-cred { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--fg-suave); }
+.fg-estado-movil { display: none; }
+
+/* Proyectos como pantallas Y2K */
+.fg-proyectos { display: flex; gap: 44px; margin-top: 6px; }
+.fg-proyectos a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 110px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #d6cec4;
+  text-decoration: none;
+}
+.fg-monitor {
+  width: 80px; height: 62px;
+  border-radius: 15px;
+  background: rgba(232, 145, 47, .22);
+  border: 1px solid rgba(232, 145, 47, .5);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s;
+}
+.fg-monitor span { width: 58px; height: 40px; border-radius: 8px; background: #3a322b; }
+.fg-pie { width: 24px; height: 6px; border-radius: 2px; background: rgba(232, 145, 47, .22); margin-top: -4px; }
+.fg-proyectos a:hover .fg-monitor,
+.fg-proyectos a:focus-visible .fg-monitor { transform: translateY(-4px); }
+.fg-proyectos a:hover { color: var(--fg-texto); }
+
+/* Escaneo al cargar: una cortina oscura que se retira con una línea naranja */
+.fg-escaneo {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 0;
+  background: var(--fg-base);
+  opacity: .94;
+  pointer-events: none;
+}
+.fg-escaneo::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--fg-tinta);
+}
+.fg-escaneo.fg-run { animation: fg-barrido 2.6s cubic-bezier(.6, .05, .3, 1) forwards; }
+@keyframes fg-barrido { from { width: 100%; } to { width: 0; } }
+
+/* ---------- Avatar (viene de la demo avatar-portfolio) ---------- */
+
+.av {
+  position: relative;
+  height: min(36svh, 300px);
+  aspect-ratio: 566 / 798;
+  flex: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: av-flota 5s ease-in-out infinite;
+}
+.av:focus-visible { outline: 3px solid var(--fg-tinta); outline-offset: 8px; border-radius: 40%; }
+.av-cabeza { position: absolute; inset: 0; transform-origin: 50% 90%; }
+.av.music .av-cabeza { animation: av-bob .625s ease-in-out infinite; }
+.av-tilt, .av img, .av-ojos {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.av-tilt { transform-origin: 50% 85%; }
+.av-tilt.nod { animation: av-nod .7s ease-in-out; }
+.av-ojos {
+  -webkit-mask: url(imagenes/avatar/ojos-mascara.webp) 0 0 / 100% 100%;
+  mask: url(imagenes/avatar/ojos-mascara.webp) 0 0 / 100% 100%;
+}
+.av-iris { transform: translate(var(--ex, 0%), var(--ey, 0%)); }
+.av-parp {
+  position: absolute;
+  left: 14.841%; top: 45.614%; width: 62.898%; height: 13.534%;
+  background: url(imagenes/avatar/parpado-sprite.webp) 0 0 / 100% 900% no-repeat;
+  opacity: 0; pointer-events: none;
+}
+.av-boca {
+  position: absolute;
+  left: 16.608%; top: 60.526%; width: 55.654%; height: 25.313%;
+  background: url(imagenes/avatar/boca-sprite.webp) 0 0 / 100% 1600% no-repeat;
+  opacity: 0; pointer-events: none;
+}
+.av-airpods, .av-sol { opacity: 0; }
+/* Sin música: primero se van las de sol, luego bajan las de ver */
+.av-ver { transform-origin: 50% 45%; transition: transform .42s cubic-bezier(.2, 1.2, .4, 1) .3s, opacity .18s linear .3s; }
+.av-sol { transform-origin: 50% 45%; transform: translateY(-24%) rotate(3deg); transition: transform .32s cubic-bezier(.5, 0, .9, .5), opacity .1s linear .22s; }
+.av-airpods { transform: scale(.4); transition: opacity .15s, transform .2s; }
+/* Con música: suben las de ver, bajan las de sol, entran los AirPods */
+.av.music .av-ver { opacity: 0; transform: translateY(-18%) rotate(-3deg); transition: transform .3s cubic-bezier(.5, 0, .9, .5), opacity .14s linear .1s; }
+.av.music .av-sol { opacity: 1; transform: none; transition: transform .5s cubic-bezier(.2, 1.2, .4, 1) .3s, opacity .08s linear .3s; }
+.av.music .av-airpods { opacity: 1; transform: none; transition: opacity .15s .7s, transform .35s cubic-bezier(.3, 1.6, .5, 1) .7s; }
+
+@keyframes av-flota { 50% { transform: translateY(-8px); } }
+@keyframes av-bob { 50% { transform: rotate(1.4deg) translateY(3px); } }
+@keyframes av-nod { 30% { transform: rotate(-1.5deg) translateY(1.5%); } 60% { transform: rotate(.6deg) translateY(-.3%); } }
+
+/* ---------- Pantallas bajas (portátil) ---------- */
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .av { height: 26svh; }
+  .fg-contenido { gap: 12px; padding: 20px; }
+  .fg h1 { font-size: 18px; }
+}
+
+/* ---------- Móvil: la película corre en vertical ---------- */
+
+@media (max-width: 700px) {
+  .fg-bar { gap: 16px; padding: 0 16px; font-size: 12px; }
+  .fg-bar__nav { gap: 14px; }
+  .fg-bar__status, .fg-bar__clock { display: none; }
+
+  .fg-perfs { top: 12px; bottom: 12px; height: auto; width: 14px; flex-direction: column; }
+  .fg-perfs i { width: 14px; height: 20px; }
+  .fg-perfs--a { left: 7px; right: auto; }
+  .fg-perfs--b { right: 7px; left: auto; }
+  .fg-rebate--a { top: 14px; left: 32px; right: 32px; font-size: 11px; }
+  .fg-rebate--a span:last-child, .fg-rebate--b { display: none; }
+  .fg-ventana { top: 34px; bottom: 14px; left: 30px; right: 30px; }
+  .fg-velo--a { width: 100vw; height: 100vw; left: -40vw; top: -12vh; }
+  .fg-velo--b { width: 80vw; height: 80vw; }
+
+  .fg-contenido { gap: 14px; padding: 18px; }
+  .av { height: min(28svh, 230px); }
+  .fg h1 { font-size: 16px; }
+  .fg-cred { font-size: 11px; }
+  .fg-estado-movil { display: block; margin-top: 8px; font-size: 11px; color: var(--fg-tinta); }
+  .fg-proyectos { gap: 14px; }
+  .fg-proyectos a { width: 84px; font-size: 11px; }
+  .fg-monitor { width: 64px; height: 50px; }
+  .fg-monitor span { width: 46px; height: 32px; }
+}
+
+/* ---------- Movimiento reducido: todo quieto ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-velo, .av, .av-cabeza, .av-tilt, .fg-escaneo.fg-run { animation: none !important; }
+  .fg-escaneo { display: none; }
+  .av *, .fg-monitor { transition: none !important; }
+}
