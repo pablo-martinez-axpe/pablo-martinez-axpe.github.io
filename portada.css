@@ -249,6 +249,38 @@
 @keyframes av-bob { 50% { transform: rotate(1.4deg) translateY(3px); } }
 @keyframes av-nod { 30% { transform: rotate(-1.5deg) translateY(1.5%); } 60% { transform: rotate(.6deg) translateY(-.3%); } }
 
+/* Bocadillo «¿ponemos música?»: invita a pulsar la cara */
+.av-escena { position: relative; display: grid; justify-items: center; }
+.av-bocadillo {
+  position: absolute;
+  left: 62%; top: -2%;
+  z-index: 2;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--fg-texto);
+  color: #1c1a18;
+  font-family: var(--fg-mono);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(.9);
+  transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1);
+}
+.av-bocadillo::after {
+  content: "";
+  position: absolute;
+  left: 18px; bottom: -7px;
+  width: 14px; height: 14px;
+  background: var(--fg-texto);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.av-bocadillo.show { opacity: 1; transform: none; pointer-events: auto; cursor: pointer; animation: av-bub 2.4s ease-in-out .5s infinite; }
+@keyframes av-bub { 50% { transform: translateY(-4px); } }
+
 /* ---------- Pantallas bajas (portátil) ---------- */
 
 @media (max-height: 760px) and (min-width: 701px) {
@@ -276,6 +308,7 @@
 
   .fg-contenido { gap: 14px; padding: 18px; }
   .av { height: min(28svh, 230px); }
+  .av-bocadillo { left: 42%; top: -6%; padding: 8px 10px; font-size: 12px; }
   .fg h1 { font-size: 16px; }
   .fg-cred { font-size: 11px; }
   .fg-estado-movil { display: block; margin-top: 8px; font-size: 11px; color: var(--fg-tinta); }
@@ -288,7 +321,7 @@
 /* ---------- Movimiento reducido: todo quieto ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .fg-velo, .av, .av-cabeza, .av-tilt, .fg-escaneo.fg-run { animation: none !important; }
+  .fg-velo, .av, .av-cabeza, .av-tilt, .fg-escaneo.fg-run, .av-bocadillo.show { animation: none !important; }
   .fg-escaneo { display: none; }
   .av *, .fg-monitor { transition: none !important; }
 }

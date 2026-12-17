@@ -1,6 +1,8 @@
 /* Avatar · viene de la demo avatar-portfolio
    Ojos que siguen al cursor, parpadeo, sonrisa al pasar por encima
    y modo música al pulsar (gafas de sol, AirPods y una canción).
+   Sonríe un poco con el cursor cerca, mira a su aire si nadie lo mueve
+   y en móvil mira al punto que tocas.
    El botón de silenciar vive en la barra de sistema. */
 
 (function () {
@@ -13,15 +15,44 @@
 
   // Ojos: el iris se desplaza hacia el cursor, con suavizado
   var EX = 1.7, EYD = 0.8, EYU = 0.9;
-  var tx = 0, ty = 0, cx = 0, cy = 0;
-  addEventListener('pointermove', function (e) {
+  var tx = 0, ty = 0, cx = 0, cy = 0, near = false;
+  var lastMove = -1e9, holdUntil = 0, nextIdle = 0;
+  function aim(x, y) {
     var r = av.getBoundingClientRect();
     var ox = r.left + r.width * 0.5, oy = r.top + r.height * 0.52;
-    var dx = e.clientX - ox, dy = e.clientY - oy, d = Math.hypot(dx, dy) || 1;
+    var dx = x - ox, dy = y - oy, d = Math.hypot(dx, dy) || 1;
     var k = Math.min(1, d / (r.width * 1.6));
     tx = dx / d * k; ty = dy / d * k;
+    return { d: d, r: r };
+  }
+  // Con ratón: mira al cursor y sonríe un poco cuando está cerca
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse' || e.buttons) {
+      lastMove = performance.now();
+      var m = aim(e.clientX, e.clientY);
+      var n = e.pointerType === 'mouse' && m.d < m.r.width * 0.95;
+      if (n !== near) { near = n; setSmile(near); }
+    }
   });
-  document.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
+  // En móvil o tableta: los ojos van un momento al punto que tocas
+  addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    aim(e.clientX, e.clientY);
+    lastMove = performance.now();
+    holdUntil = lastMove + 1600;
+  });
+  document.addEventListener('pointerleave', function () {
+    tx = 0; ty = 0;
+    if (near) { near = false; setSmile(false); }
+  });
+  // Mirada viva: si nadie mueve el cursor, mira a otro sitio de vez en cuando
+  setInterval(function () {
+    var now = performance.now();
+    if (reduce || now - lastMove < 2500 || now < holdUntil || now < nextIdle) return;
+    if (Math.random() < 0.35) { tx = 0; ty = 0; }
+    else { var ang = Math.random() * Math.PI * 2, mag = 0.35 + Math.random() * 0.55; tx = Math.cos(ang) * mag; ty = Math.sin(ang) * mag * 0.7; }
+    nextIdle = now + 1200 + Math.random() * 2600;
+  }, 200);
   function tick() {
     var m = av.classList.contains('music'), gx = m ? 0 : tx, gy = m ? 0 : ty;
     cx += (gx - cx) * 0.18; cy += (gy - cy) * 0.18;
@@ -75,16 +106,15 @@
     paint(pos);
     raf = k < 1 ? requestAnimationFrame(anim) : 0;
   }
+  // Cerca del cursor o con el foco: un tercio de sonrisa. Con música: completa
   function setSmile(v) {
-    var g = (v || av.classList.contains('music')) ? 1 : 0;
+    var g = av.classList.contains('music') ? 1 : (v ? 1 / 3 : 0);
     if (g === goal && (raf || delayT)) return;
     goal = g; clearTimeout(delayT); cancelAnimationFrame(raf); raf = 0;
     if (reduce) { pos = g; paint(pos); return; }
-    var go = function () { delayT = 0; from = pos; t0 = performance.now(); dur = g ? 520 : 320; raf = requestAnimationFrame(anim); };
+    var go = function () { delayT = 0; from = pos; t0 = performance.now(); dur = Math.max(180, Math.abs(g - pos) * (g > pos ? 560 : 340)); raf = requestAnimationFrame(anim); };
     if (g && pos === 0) delayT = setTimeout(go, 110); else go();
   }
-  av.addEventListener('pointerenter', function () { setSmile(true); });
-  av.addEventListener('pointerleave', function () { setSmile(false); });
   av.addEventListener('focus', function () { setSmile(true); });
   av.addEventListener('blur', function () { setSmile(false); });
 
@@ -140,9 +170,17 @@
     tl.classList.remove('nod'); void tl.offsetWidth; if (!reduce) tl.classList.add('nod');
     av.setAttribute('aria-pressed', on);
     mute.hidden = !on;
-    setSmile(av.matches(':hover'));
+    setSmile(near);
     if (on) startMusic(); else stopMusic();
   });
+  // Bocadillo «¿ponemos música?»: aparece al poco y se va en cuanto alguien pulsa
+  var bocadillo = $('av-bocadillo'), tocado = false;
+  if (bocadillo) {
+    av.addEventListener('click', function () { tocado = true; bocadillo.classList.remove('show'); });
+    bocadillo.addEventListener('click', function () { av.click(); });
+    setTimeout(function () { if (!tocado) bocadillo.classList.add('show'); }, 1500);
+  }
+
   mute.addEventListener('click', function () {
     muted = !muted;
     mute.setAttribute('aria-pressed', muted);
