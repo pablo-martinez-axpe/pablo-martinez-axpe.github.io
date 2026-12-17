@@ -2,7 +2,7 @@
    Ojos que siguen al cursor, parpadeo, sonrisa al pasar por encima
    y modo música al pulsar (gafas de sol, AirPods y una canción).
    Sonríe un poco con el cursor cerca, mira a su aire si nadie lo mueve
-   y en móvil mira al punto que tocas.
+   y en móvil mira al punto que tocas. Mueve la boca al escribirse el titular.
    El botón de silenciar vive en la barra de sistema. */
 
 (function () {
@@ -45,14 +45,37 @@
     tx = 0; ty = 0;
     if (near) { near = false; setSmile(false); }
   });
-  // Mirada viva: si nadie mueve el cursor, mira a otro sitio de vez en cuando
+  // Mirada viva: si nadie mueve el cursor, mira a otro sitio de vez en cuando.
+  // Puntos con peso: más a los lados y abajo (como al pensar o leer), pocas veces
+  // arriba y nunca el mismo dos veces seguidas. [nombre, x, y, peso]
+  var GAZE = [['frente', 0, 0, 5], ['izq', -.85, .05, 4], ['der', .85, .05, 4], ['abajo-izq', -.6, .55, 3], ['abajo-der', .6, .55, 3],
+    ['abajo', 0, .7, 2], ['izq-lejos', -1, -.1, 2], ['der-lejos', 1, -.1, 2], ['arriba-izq', -.5, -.55, 1], ['arriba-der', .5, -.55, 1]];
+  var lastG = 'frente';
+  function pickGaze() {
+    var opts = GAZE.filter(function (g) { return g[0] !== lastG; });
+    var tot = opts.reduce(function (t, g) { return t + g[3]; }, 0), r = Math.random() * tot;
+    for (var i = 0; i < opts.length; i++) { if ((r -= opts[i][3]) <= 0) { lastG = opts[i][0]; return opts[i]; } }
+    return opts[0];
+  }
   setInterval(function () {
     var now = performance.now();
-    if (reduce || now - lastMove < 2500 || now < holdUntil || now < nextIdle) return;
-    if (Math.random() < 0.35) { tx = 0; ty = 0; }
-    else { var ang = Math.random() * Math.PI * 2, mag = 0.35 + Math.random() * 0.55; tx = Math.cos(ang) * mag; ty = Math.sin(ang) * mag * 0.7; }
-    nextIdle = now + 1200 + Math.random() * 2600;
+    if (reduce || now - lastMove < 2500 || now < holdUntil) return;
+    if (now < nextIdle) { // pequeños movimientos mientras mantiene la mirada
+      if (Math.random() < .06 && lastG !== 'frente') { tx += (Math.random() - .5) * .12; ty += (Math.random() - .5) * .08; }
+      return;
+    }
+    var g = pickGaze();
+    tx = g[1] + (Math.random() - .5) * .15; ty = g[2] + (Math.random() - .5) * .1;
+    nextIdle = now + (g[0] === 'frente' ? 1800 + Math.random() * 2600 : 900 + Math.random() * 2200);
   }, 200);
+  // Para otros scripts: mirar a un punto de la pantalla durante un rato
+  // (por ejemplo, el titular mientras se escribe)
+  window.avatarMira = function (x, y, ms) {
+    if (reduce) return;
+    aim(x, y); lastMove = performance.now(); holdUntil = lastMove + (ms || 1200);
+  };
+  // Si el cursor sale de la ventana, empieza a mirar a su aire enseguida
+  document.addEventListener('mouseleave', function () { lastMove = -1e9; nextIdle = 0; });
   function tick() {
     var m = av.classList.contains('music'), gx = m ? 0 : tx, gy = m ? 0 : ty;
     cx += (gx - cx) * 0.18; cy += (gy - cy) * 0.18;
@@ -118,6 +141,37 @@
   av.addEventListener('focus', function () { setSmile(true); });
   av.addEventListener('blur', function () { setSmile(false); });
 
+  // Habla: mientras el titular se escribe, la boca se mueve por sílabas.
+  // Fotogramas: 0 cerrada, 1 entreabierta, 2 «o», 3 «a». Se cierra en los
+  // espacios largos y en los signos de puntuación (más rato en los puntos).
+  // Uso desde otro script: window.avatarHabla(letra) con cada letra escrita.
+  var hab = $('av-habla'), HN = 4, hTimer = 0, hFase = 0, hVoc = 1, hCons = 1, hUlt = 0, hPausa = 0;
+  function hPinta(i) {
+    hab.style.opacity = i ? 1 : 0;
+    hab.style.backgroundPosition = '0 ' + (i / (HN - 1) * 100) + '%';
+    boca.style.visibility = i ? 'hidden' : '';
+  }
+  function hTick() {
+    var now = performance.now();
+    if (now - hUlt > 220 && now > hPausa) { hPinta(0); clearInterval(hTimer); hTimer = 0; return; }
+    if (now < hPausa) { hPinta(0); return; }
+    hFase = 1 - hFase;
+    hPinta(hFase ? hVoc : hCons);
+  }
+  window.avatarHabla = function (ch) {
+    if (reduce || av.classList.contains('music') || ch == null) { if (hab) hPinta(0); return; }
+    var now = performance.now(), c = String(ch).toLowerCase();
+    if (/[.!?…]/.test(c)) { hPausa = now + 420; return; }
+    if (/[,;:·—–-]/.test(c)) { hPausa = now + 220; return; }
+    if (c === ' ') return;
+    hUlt = now;
+    if (/[aá]/.test(c)) hVoc = 3;
+    else if (/[oóuúü]/.test(c)) hVoc = 2;
+    else if (/[eéiíy]/.test(c)) hVoc = 1;
+    else hCons = (/[mbp]/.test(c) || Math.random() < .3) ? 0 : 1;
+    if (!hTimer) { hFase = 0; hTick(); hTimer = setInterval(hTick, 95); }
+  };
+
   // Música provisional, generada en el navegador (falta elegir una canción libre de derechos)
   var ctx, master, timer, muted = false, step = 0;
   var chords = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]];
@@ -166,6 +220,7 @@
 
   av.addEventListener('click', function () {
     var on = av.classList.toggle('music');
+    if (on) window.avatarHabla(null);
     var tl = $('av-tilt');
     tl.classList.remove('nod'); void tl.offsetWidth; if (!reduce) tl.classList.add('nod');
     av.setAttribute('aria-pressed', on);

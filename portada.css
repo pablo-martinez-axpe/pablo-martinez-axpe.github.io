@@ -235,6 +235,12 @@
   background: url(imagenes/avatar/boca-sprite.webp) 0 0 / 100% 1600% no-repeat;
   opacity: 0; pointer-events: none;
 }
+.av-habla {
+  position: absolute;
+  left: 27.208%; top: 69.173%; width: 46.82%; height: 20.05%;
+  background: url(imagenes/avatar/habla-sprite.webp) 0 0 / 100% 400% no-repeat;
+  opacity: 0; pointer-events: none;
+}
 .av-airpods, .av-sol { opacity: 0; }
 /* Sin música: primero se van las de sol, luego bajan las de ver */
 .av-ver { transform-origin: 50% 45%; transition: transform .42s cubic-bezier(.2, 1.2, .4, 1) .3s, opacity .18s linear .3s; }
