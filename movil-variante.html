@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Móvil v] Pablo Martínez Axpe · Diseño de experiencia de usuario</title>
+<meta name="description" content="Vengo de construir herramientas de gestión que otros usan en su trabajo todos los días. Ahora estudio para ser quien las diseña. Busco prácticas de UX para enero–junio 2027.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Inter:wght@400&family=Azeret+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="portada.css">
+
+<style id="variantes-movil">
+/* Variantes del máster en móvil (solo para probar) */
+.m-cinta{position:absolute;overflow:hidden;white-space:nowrap;font-family:var(--fg-mono);font-size:11px;line-height:1.6;z-index:3;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.m-cinta .in{display:inline-block;animation:m-h 40s linear infinite}
+@keyframes m-h{to{transform:translateX(-50%)}}
+.m-cinta-v{position:absolute;overflow:hidden;z-index:3;font-family:var(--fg-mono);font-size:11px;line-height:1.6;color:var(--fg-tinta);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent)}
+.m-cinta-v .in{writing-mode:vertical-rl;white-space:nowrap;animation:m-v 40s linear infinite}
+@keyframes m-v{to{transform:translateY(-50%)}}
+.m-menu{display:none;width:44px;height:44px;border:0;background:none;color:#e8e2d8;padding:0;align-items:center;justify-content:center;cursor:pointer}
+.m-desplegable{display:none;position:absolute;top:44px;right:0;left:0;background:#1a1714;border-bottom:1px solid #2b2622;padding:8px 16px;z-index:6;flex-direction:column}
+.m-desplegable a{padding:12px 0;color:#e8e2d8;text-decoration:none;font-family:var(--fg-mono);font-size:14px}
+.m-desplegable.abierto{display:flex}
+.m-rota{transition:opacity .35s}
+.m-rota.fuera{opacity:0}
+@media (prefers-reduced-motion:reduce){.m-cinta .in,.m-cinta-v .in{animation:none}}
+@media (max-width:700px){
+  /* 1 · cinta en el borde de arriba */
+  .v1 .fg-rebate--a{visibility:hidden}
+  .v1 .fg-cred{display:none}
+  /* 2 · cinta vertical por el borde derecho */
+  .v2 .fg-ventana{right:46px}
+  /* 3 · franja bajo la barra */
+  .v3 .fg-perfs{top:36px!important}
+  .v3 .fg-rebate--a{top:38px}
+  .v3 .fg-ventana{top:58px}
+  .v3 .fg-cred{display:none}
+  /* 4 · barra con menú plegado */
+  .v4 .fg-bar__nav,.v4 .fg-bar__sp{display:none}
+  .v4 .fg-cinta{display:block!important;flex:1;min-width:0;font-size:11px}
+  .v4 .m-menu{display:flex}
+  .v4 .fg-cred{display:none}
+  /* 5 · texto que se alterna */
+  .v5 .fg-estado-movil{display:none}
+}
+</style>
+</head>
+<body class="con-cinta">
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="fg-bar">
+  <a class="fg-bar__name" href="#inicio">pablo.axpe</a>
+  <nav class="fg-bar__nav" aria-label="Principal">
+    <a href="#proyectos">1 proyectos</a>
+    <a href="#sobre-mi">2 sobre mí</a>
+    <a href="#contacto">3 contacto</a>
+  </nav>
+  <div class="fg-cinta" aria-hidden="true"><div class="fg-cinta__in"><span>Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;</span><span>Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;</span></div></div>
+  <span class="fg-bar__sp"></span>
+  <button type="button" class="fg-bar__mute" id="mute" aria-pressed="false" hidden>♪ Silenciar</button>
+  <span class="fg-bar__status" id="fg-status">Buscando prácticas de UX · enero–junio 2027</span>
+  <span class="fg-bar__clock" id="fg-clock" aria-hidden="true"></span>
+</header>
+
+<!-- ====== Portada: el fotograma ====== -->
+<section class="fg" id="inicio" aria-label="Portada">
+  <div class="fg-perfs fg-perfs--a" aria-hidden="true"></div>
+  <div class="fg-rebate fg-rebate--a" aria-hidden="true"><span>KODAK 400</span><span>▸ 12A</span><span>12</span></div>
+
+  <div class="fg-ventana">
+    <div class="fg-velo fg-velo--a" aria-hidden="true"></div>
+    <div class="fg-velo fg-velo--b" aria-hidden="true"></div>
+
+    <div class="fg-contenido">
+      <div class="av-escena">
+        <div class="av-bocadillo" id="av-bocadillo" aria-hidden="true">¿ponemos música? ♪</div>
+      <button type="button" class="av" id="av" aria-pressed="false" aria-label="Avatar de Pablo. Pulsa para activar el modo música">
+        <span class="av-cabeza"><span class="av-tilt" id="av-tilt">
+          <img src="imagenes/avatar/cara.webp" alt="">
+          <span class="av-ojos"><img class="av-iris" id="av-iris" src="imagenes/avatar/iris.webp" alt=""></span>
+          <span class="av-parp" id="av-parp"></span>
+          <span class="av-boca" id="av-boca"></span>
+          <span class="av-habla" id="av-habla"></span>
+          <img class="av-airpods" src="imagenes/avatar/airpods.webp" alt="">
+          <img class="av-ver" src="imagenes/avatar/gafas-ver.webp" alt="">
+          <img class="av-sol" src="imagenes/avatar/gafas-sol.webp" alt="">
+        </span></span>
+      </button>
+      </div>
+
+      <div>
+        <h1>Vengo de construir herramientas de gestión que otros usan en su trabajo todos los días. Ahora estudio para ser quien las diseña.</h1>
+        <p class="fg-cred">Máster en Experiencia de Usuario · UDIT<br>Ingeniero Informático · Deusto</p>
+        <p class="fg-estado-movil">Buscando prácticas de UX · enero–junio 2027</p>
+      </div>
+
+      <ul class="fg-proyectos" aria-label="Proyectos">
+        <li><a href="#proyectos"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span><span class="fg-nombre">Setsuna Studio</span></a></li>
+        <li><a href="#proyectos"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span><span class="fg-nombre">Mudarse en Madrid</span></a></li>
+        <li><a href="#proyectos"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span><span class="fg-nombre">Reto climático</span></a></li>
+      </ul>
+    </div>
+
+    <div class="fg-escaneo" id="fg-escaneo" aria-hidden="true"></div>
+  </div>
+
+  <div class="fg-rebate fg-rebate--b" aria-hidden="true"><span>13</span><span>▸ 13A</span><span>KODAK 400</span></div>
+  <div class="fg-perfs fg-perfs--b" aria-hidden="true"></div>
+</section>
+
+<main id="contenido">
+
+  <!-- ====== Proyectos ====== -->
+  <section class="seccion" id="proyectos">
+    <h2 class="etiqueta">Proyectos</h2>
+    <p class="intro">Tres proyectos en marcha. Esto es lo que hay ahora mismo.</p>
+
+    <article class="proyecto">
+      <div class="carrusel" data-carrusel>
+        <ul class="carrusel__pista" data-pista>
+          <li class="carrusel__lamina">
+            <img src="imagenes/02-setsuna-tres-carretes.png" width="2400" height="1350"
+                 alt="Los tres carretes de película Setsuna en fila: Natsu en naranja, Yoru en azul marino y Kumo en gris, cada uno con su kanji.">
+          </li>
+          <li class="carrusel__lamina">
+            <img src="imagenes/03-setsuna-camara-ichigo.png" width="2400" height="1350" loading="lazy"
+                 alt="Cámara desechable Setsuna Ichigo en cartón naranja con una franja amarilla, flash y objetivo de plástico transparente.">
+          </li>
+          <li class="carrusel__lamina">
+            <img src="imagenes/01-setsuna-natsu-caja-carrete.png" width="2400" height="1350" loading="lazy"
+                 alt="Caja de película Setsuna Natsu 200 en naranja y amarillo, con el kanji de verano en el frente y un carrete apoyado encima.">
+          </li>
+        </ul>
+
+        <div class="carrusel__barra">
+          <button type="button" class="carrusel__flecha" data-anterior aria-label="Imagen anterior">&#8592;</button>
+          <p class="carrusel__contador" aria-live="polite">
+            <span data-actual>01</span> / <span data-total>03</span>
+          </p>
+          <button type="button" class="carrusel__flecha" data-siguiente aria-label="Imagen siguiente">&#8594;</button>
+        </div>
+      </div>
+
+      <h3 class="proyecto__titulo">Setsuna Studio</h3>
+      <p class="proyecto__linea">Marca y línea de producto para un laboratorio de fotografía analógica: del nombre al troquel de las cajas.</p>
+      <p class="etiqueta proyecto__etiquetas">Marca · Packaging</p>
+    </article>
+
+    <article class="proyecto">
+      <div class="marcador">
+        <p class="marcador__nota">Investigación en curso · resultados en enero de 2027</p>
+      </div>
+      <h3 class="proyecto__titulo">Mudarse en Madrid</h3>
+      <p class="proyecto__linea">Investigación sobre las barreras que encuentra quien llega nuevo a Madrid para alquilar y asentarse.</p>
+      <p class="etiqueta proyecto__etiquetas">Investigación · Reto de máster</p>
+    </article>
+
+    <article class="proyecto">
+      <div class="marcador">
+        <p class="marcador__nota">Proyecto en curso · arranca en noviembre de 2026</p>
+      </div>
+      <h3 class="proyecto__titulo">Reto climático</h3>
+      <p class="proyecto__linea">Cómo se adaptan las ciudades y quienes viven en ellas a los efectos del cambio climático.</p>
+      <p class="etiqueta proyecto__etiquetas">Diseño de interacción · Reto de máster</p>
+    </article>
+  </section>
+
+  <!-- ====== Sobre mí ====== -->
+  <section class="seccion" id="sobre-mi">
+    <h2 class="etiqueta">Sobre mí</h2>
+    <p class="parrafo">
+      Trabajé como desarrollador de frontend: formularios, listados, permisos.
+      Lo que más me tiraba no era resolver el problema técnico, sino decidir
+      cómo tenía que funcionar y cómo tenía que verse. Y eso se decidía en otro
+      sitio. Por eso estoy haciendo el máster.
+    </p>
+  </section>
+
+  <!-- ====== Trayectoria ====== -->
+  <section class="seccion" id="trayectoria">
+    <h2 class="etiqueta">Trayectoria</h2>
+    <ol class="trayectoria">
+      <li>
+        <span class="trayectoria__anio">2026 – Actualidad</span>
+        <span class="trayectoria__cargo">Máster en Experiencia de Usuario · UDIT</span>
+      </li>
+      <li>
+        <span class="trayectoria__anio">2026</span>
+        <span class="trayectoria__cargo">Ingeniero de software júnior · ECNA</span>
+      </li>
+      <li>
+        <span class="trayectoria__anio">2025</span>
+        <span class="trayectoria__cargo">Desarrollador en prácticas · ECNA</span>
+      </li>
+      <li>
+        <span class="trayectoria__anio">2024 – 2025</span>
+        <span class="trayectoria__cargo">Consultor en prácticas · Devoteam</span>
+      </li>
+      <li>
+        <span class="trayectoria__anio">2020 – 2025</span>
+        <span class="trayectoria__cargo">Ingeniería Informática · Deusto</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ====== Herramientas ====== -->
+  <section class="seccion" id="herramientas">
+    <h2 class="etiqueta">Herramientas</h2>
+    <div class="herramientas">
+      <div class="herramientas__columna">
+        <h3 class="herramientas__encabezado">Diseño</h3>
+        <ul class="lista">
+          <li>Figma</li>
+          <li>FigJam</li>
+          <li>Illustrator</li>
+          <li>Photoshop</li>
+        </ul>
+      </div>
+      <div class="herramientas__columna">
+        <h3 class="herramientas__encabezado">Desarrollo</h3>
+        <ul class="lista">
+          <li>HTML y CSS</li>
+          <li>JavaScript y TypeScript</li>
+          <li>Angular</li>
+          <li>Java</li>
+          <li>Git</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Contacto ====== -->
+  <section class="seccion" id="contacto">
+    <h2 class="etiqueta">Contacto</h2>
+    <p class="parrafo">¿Buscas a alguien para prácticas de UX? Escríbeme.</p>
+    <ul class="lista enlaces">
+      <li><a href="mailto:pablomartinezaxpe@gmail.com">pablomartinezaxpe@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/pablo-martinez-axpe">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/axpe.design">Instagram</a></li>
+      <li><a href="https://wa.me/34684094928?text=Hola%20Pablo%2C%20te%20escribo%20por%20tu%20portfolio">WhatsApp</a></li>
+      <li><a href="cv/CV_Pablo_Martinez_Axpe.pdf" download aria-label="Descargar CV en PDF">CV</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<script src="main.js"></script>
+<script src="portada.js"></script>
+<script src="avatar.js"></script>
+
+<script>
+(function(){
+  var v=(location.search.match(/v=(\d)/)||[])[1]||'6';
+  document.body.classList.add('v'+v);
+  var ITEM='Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;', mitad='<span>'+ITEM.repeat(4)+'</span>';
+  var fg=document.querySelector('.fg'), bar=document.querySelector('.fg-bar');
+  function cinta(cls,css,color){var d=document.createElement('div');d.className=cls;d.setAttribute('aria-hidden','true');d.style.cssText=css+(color?';color:'+color:'');d.innerHTML='<div class="in">'+mitad+mitad+'</div>';fg.appendChild(d);return d}
+  if(v==='1') cinta('m-cinta','top:12px;left:30px;right:30px','var(--fg-tinta)');
+  if(v==='2') cinta('m-cinta-v','top:34px;bottom:14px;right:24px;width:18px');
+  if(v==='3'){var f=document.createElement('div');f.style.cssText='position:absolute;top:0;left:0;right:0;height:26px;background:#161310;border-bottom:1px solid #2b2622;z-index:3';fg.appendChild(f);
+              cinta('m-cinta','top:4px;left:0;right:0','#a39a90')}
+  if(v==='4'){var b=document.createElement('button');b.className='m-menu';b.setAttribute('aria-label','Abrir menú');b.setAttribute('aria-expanded','false');
+      b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+      var d=document.createElement('nav');d.className='m-desplegable';d.setAttribute('aria-label','Principal');d.innerHTML='<a href="#proyectos">1 proyectos</a><a href="#sobre-mi">2 sobre mí</a><a href="#contacto">3 contacto</a>';
+      bar.appendChild(b);bar.appendChild(d);b.onclick=function(){var o=d.classList.toggle('abierto');b.setAttribute('aria-expanded',o)}}
+  if(v==='5'){var c=document.querySelector('.fg-cred');c.classList.add('m-rota');
+      var F=['Máster en Experiencia de Usuario · UDIT','Ingeniero Informático · Deusto','Buscando prácticas de UX · enero–junio 2027'],i=0;
+      c.textContent=F[0];c.style.color='var(--fg-tinta)';
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function(){c.classList.add('fuera');setTimeout(function(){i=(i+1)%F.length;c.textContent=F[i];c.classList.remove('fuera')},380)},3000)}
+})();
+</script>
+</body>
+</html>

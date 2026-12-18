@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Probador de fuentes] Pablo Martínez Axpe · Diseño de experiencia de usuario</title>
+<meta name="description" content="Vengo de construir herramientas de gestión que otros usan en su trabajo todos los días. Ahora estudio para ser quien las diseña. Busco prácticas de UX para enero–junio 2027.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Inter:wght@400&family=Azeret+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="portada.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Xanh+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--f-intro:var(--fg-mono);--f-intro-ancho:100%;--f-intro-tam:1;--f-intro-peso:500;--f-titulo:'Poppins',sans-serif;--f-tam:1;--f-ancho:100%;--f-peso:500;--f-may:none;--f-esp:0}
+.fg h1{font-family:var(--f-titulo);font-size:calc(clamp(16px,1.6vw,22px)*var(--f-tam));font-stretch:var(--f-ancho);font-weight:var(--f-peso);text-transform:var(--f-may);letter-spacing:var(--f-esp)}
+.pf{position:fixed;right:16px;bottom:16px;z-index:50;background:#f4f1ec;color:#1c1a18;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font:12px/1.3 system-ui,sans-serif;width:360px;max-height:calc(100vh - 80px);overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.pf b{font-weight:600;margin-top:6px}
+.pf small{color:#5e5650}
+.pf .fila{display:flex;flex-wrap:wrap;gap:5px}
+.pf button{min-height:32px;padding:0 10px;border-radius:16px;border:1.5px solid #9a9088;background:transparent;color:#1c1a18;cursor:pointer;font-size:14px}
+.pf button[aria-pressed=true]{background:#1c1a18;color:#f4f1ec;border-color:#1c1a18}
+.pf .min{align-self:flex-end;border:0;min-height:24px;padding:0 4px;text-decoration:underline;font-size:12px;font-family:system-ui}
+.pf.cerrado .cuerpo{display:none!important}
+body.partido .fg h1{font-family:var(--f-intro);font-size:calc(clamp(14px,1.2vw,17px)*var(--f-intro-tam));font-weight:var(--f-intro-peso);font-stretch:var(--f-intro-ancho);text-transform:none;letter-spacing:0;color:#d6cec4;max-width:560px}
+body.partido .fg h1 .h1-b{display:block;margin-top:10px;font-family:var(--f-titulo);font-stretch:var(--f-ancho);font-weight:var(--f-peso);text-transform:var(--f-may);letter-spacing:var(--f-esp);font-size:calc(clamp(26px,2.6vw,40px)*var(--f-tam));line-height:1.1;color:#f4f1ec;text-wrap:balance}
+body.partido.remate-arriba .fg h1{display:flex;flex-direction:column;align-items:center}
+body.partido.remate-arriba .fg h1 .h1-b{order:-1;margin:0 0 12px}
+.fg-cred.pos-win-tl,.fg-cred.pos-win-tr,.fg-cred.pos-win-bl,.fg-cred.pos-win-br{position:absolute;margin:0;z-index:2;max-width:320px}
+.fg-cred.pos-win-tl{top:20px;left:24px;text-align:left}.fg-cred.pos-win-tr{top:20px;right:24px;text-align:right}
+.fg-cred.pos-win-bl{bottom:20px;left:24px;text-align:left}.fg-cred.pos-win-br{bottom:20px;right:24px;text-align:right}
+.fg-cred.en-barra{margin:0;font-size:12px;line-height:1;color:#a39a90;white-space:nowrap}
+.fg-cred.en-borde{margin:0;font-size:12px;line-height:1;color:var(--fg-tinta);text-transform:uppercase;white-space:nowrap}
+.fg-rebate span.oculto{display:none}
+.cinta{position:absolute;overflow:hidden;white-space:nowrap;z-index:3;font-family:var(--fg-mono);font-size:12px;line-height:1.6;padding:0 2px;pointer-events:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.cinta-in{display:inline-block;animation:cinta var(--cinta-dur,40s) linear infinite}
+.cinta:hover .cinta-in{animation-play-state:paused}
+@keyframes cinta{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.cinta-in{animation:none}}
+.tw-hid{visibility:hidden}
+.tw-cur{display:inline-block;width:.08em;min-width:2px;height:.95em;margin:0 1px -.08em;background:var(--fg-tinta);animation:tw-parpadeo .9s steps(1) infinite}
+@keyframes tw-parpadeo{50%{opacity:0}}
+.pf.cerrado{width:auto}
+.pf .deslizador{display:flex;align-items:center;gap:10px}
+.pf .deslizador input{accent-color:#1c1a18}
+</style>
+</head>
+<body class="partido remate-arriba">
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="fg-bar">
+  <a class="fg-bar__name" href="#inicio">pablo.axpe</a>
+  <nav class="fg-bar__nav" aria-label="Principal">
+    <a href="#proyectos">1 proyectos</a>
+    <a href="#sobre-mi">2 sobre mí</a>
+    <a href="#contacto">3 contacto</a>
+  </nav>
+  <span class="fg-bar__sp"></span>
+  <button type="button" class="fg-bar__mute" id="mute" aria-pressed="false" hidden>♪ Silenciar</button>
+  <span class="fg-bar__status" id="fg-status">Buscando prácticas de UX · enero–junio 2027</span>
+  <span class="fg-bar__clock" id="fg-clock" aria-hidden="true"></span>
+</header>
+
+<!-- ====== Portada: el fotograma ====== -->
+<section class="fg" id="inicio" aria-label="Portada">
+  <div class="fg-perfs fg-perfs--a" aria-hidden="true"></div>
+  <div class="fg-rebate fg-rebate--a" aria-hidden="true"><span>KODAK 400</span><span>▸ 12A</span><span>12</span></div>
+
+  <div class="fg-ventana">
+    <div class="fg-velo fg-velo--a" aria-hidden="true"></div>
+    <div class="fg-velo fg-velo--b" aria-hidden="true"></div>
+
+    <div class="fg-contenido">
+      <div class="av-escena">
+        <div class="av-bocadillo" id="av-bocadillo" aria-hidden="true">¿ponemos música? ♪</div>
+      <button type="button" class="av" id="av" aria-pressed="false" aria-label="Avatar de Pablo. Pulsa para activar el modo música">
+        <span class="av-cabeza"><span class="av-tilt" id="av-tilt">
+          <img src="imagenes/avatar/cara.webp" alt="">
+          <span class="av-ojos"><img class="av-iris" id="av-iris" src="imagenes/avatar/iris.webp" alt=""></span>
+          <span class="av-parp" id="av-parp"></span>
+          <span class="av-boca" id="av-boca"></span>
+          <span class="av-habla" id="av-habla"></span>
+          <img class="av-airpods" src="imagenes/avatar/airpods.webp" alt="">
+          <img class="av-ver" src="imagenes/avatar/gafas-ver.webp" alt="">
+          <img class="av-sol" src="imagenes/avatar/gafas-sol.webp" alt="">
+        </span></span>
+      </button>
+      </div>
+
+      <div>
+        <h1><span class="h1-a">Vengo de construir herramientas de gestión que otros usan en su trabajo todos los días.</span> <span class="h1-b">Ahora estudio para ser quien las diseña.</span></h1>
+        <p class="fg-cred">Máster en Experiencia de Usuario · UDIT<br>Ingeniero Informático · Deusto</p>
+        <p class="fg-estado-movil">Buscando prácticas de UX · enero–junio 2027</p>
+      </div>
+
+      <ul class="fg-proyectos" aria-label="Proyectos">
+        <li><a href="#proyectos"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span><span class="fg-nombre">Setsuna Studio</span></a></li>
+        <li><a href="#proyectos"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span><span class="fg-nombre">Mudarse en Madrid</span></a></li>
+        <li><a href="#proyectos"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span><span class="fg-nombre">Reto climático</span></a></li>
+      </ul>
+    </div>
+
+    <div class="fg-escaneo" id="fg-escaneo" aria-hidden="true"></div>
+  </div>
+
+  <div class="fg-rebate fg-rebate--b" aria-hidden="true"><span>13</span><span>▸ 13A</span><span>KODAK 400</span></div>
+  <div class="fg-perfs fg-perfs--b" aria-hidden="true"></div>
+</section>
+
+<main id="contenido">
+
+  <!-- ====== Proyectos ====== -->
+  <section class="seccion" id="proyectos">
+    <h2 class="etiqueta">Proyectos</h2>
+    <p class="intro">Tres proyectos en marcha. Esto es lo que hay ahora mismo.</p>
+
+    <article class="proyecto">
+      <div class="carrusel" data-carrusel>
+        <ul class="carrusel__pista" data-pista>
+          <li class="carrusel__lamina">
+            <img src="imagenes/02-setsuna-tres-carretes.png" width="2400" height="1350"
+                 alt="Los tres carretes de película Setsuna en fila: Natsu en naranja, Yoru en azul marino y Kumo en gris, cada uno con su kanji.">
+          </li>
+          <li class="carrusel__lamina">
+            <img src="imagenes/03-setsuna-camara-ichigo.png" width="2400" height="1350" loading="lazy"
+                 alt="Cámara desechable Setsuna Ichigo en cartón naranja con una franja amarilla, flash y objetivo de plástico transparente.">
+          </li>
+          <li class="carrusel__lamina">
+            <img src="imagenes/01-setsuna-natsu-caja-carrete.png" width="2400" height="1350" loading="lazy"
+                 alt="Caja de película Setsuna Natsu 200 en naranja y amarillo, con el kanji de verano en el frente y un carrete apoyado encima.">
+          </li>
+        </ul>
+
+        <div class="carrusel__barra">
+          <button type="button" class="carrusel__flecha" data-anterior aria-label="Imagen anterior">&#8592;</button>
+          <p class="carrusel__contador" aria-live="polite">
+            <span data-actual>01</span> / <span data-total>03</span>
+          </p>
+          <button type="button" class="carrusel__flecha" data-siguiente aria-label="Imagen siguiente">&#8594;</button>
+        </div>
+      </div>
+
+      <h3 class="proyecto__titulo">Setsuna Studio</h3>
+      <p class="proyecto__linea">Marca y línea de producto para un laboratorio de fotografía analógica: del nombre al troquel de las cajas.</p>
+      <p class="etiqueta proyecto__etiquetas">Marca · Packaging</p>
+    </article>
+
+    <article class="proyecto">
+      <div class="marcador">
+        <p class="marcador__nota">Investigación en curso · resultados en enero de 2027</p>
+      </div>
+      <h3 class="proyecto__titulo">Mudarse en Madrid</h3>
+      <p class="proyecto__linea">Investigación sobre las barreras que encuentra quien llega nuevo a Madrid para alquilar y asentarse.</p>
+      <p class="etiqueta proyecto__etiquetas">Investigación · Reto de máster</p>
+    </article>
+
+    <article class="proyecto">
+      <div class="marcador">
+        <p class="marcador__nota">Proyecto en curso · arranca en noviembre de 2026</p>
+      </div>
+      <h3 class="proyecto__titulo">Reto climático</h3>
+      <p class="proyecto__linea">Cómo se adaptan las ciudades y quienes viven en ellas a los efectos del cambio climático.</p>
+      <p class="etiqueta proyecto__etiquetas">Diseño de interacción · Reto de máster</p>
+    </article>
+  </section>
+
+  <!-- ====== Sobre mí ====== -->
+  <section class="seccion" id="sobre-mi">
+    <h2 class="etiqueta">Sobre mí</h2>
+    <p class="parrafo">
+      Trabajé como desarrollador de frontend: formularios, listados, permisos.
+      Lo que más me tiraba no era resolver el problema técnico, sino decidir
+      cómo tenía que funcionar y cómo tenía que verse. Y eso se decidía en otro
+      sitio. Por eso estoy haciendo el máster.
+    </p>
+  </section>
+
+  <!-- ====== Trayectoria ====== -->
+  <section class="seccion" id="trayectoria">
+    <h2 class="etiqueta">Trayectoria</h2>
+    <ol class="trayectoria">
+      <li>
+        <span class="trayectoria__anio">2026 – Actualidad</span>
+        <span class="trayectoria__cargo">Máster en Experiencia de Usuario · UDIT</span>
+      </li>
+      <li>
+        <span class="trayectoria__anio">2026</span>
+        <span class="trayectoria__cargo">Ingeniero de software júnior · ECNA</span>
+      </li>
+      <li>
+        <span class="trayectoria__anio">2025</span>
+        <span class="trayectoria__cargo">Desarrollador en prácticas · ECNA</span>
+      </li>
+      <li>
+        <span class="trayectoria__anio">2024 – 2025</span>
+        <span class="trayectoria__cargo">Consultor en prácticas · Devoteam</span>
+      </li>
+      <li>
+        <span class="trayectoria__anio">2020 – 2025</span>
+        <span class="trayectoria__cargo">Ingeniería Informática · Deusto</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ====== Herramientas ====== -->
+  <section class="seccion" id="herramientas">
+    <h2 class="etiqueta">Herramientas</h2>
+    <div class="herramientas">
+      <div class="herramientas__columna">
+        <h3 class="herramientas__encabezado">Diseño</h3>
+        <ul class="lista">
+          <li>Figma</li>
+          <li>FigJam</li>
+          <li>Illustrator</li>
+          <li>Photoshop</li>
+        </ul>
+      </div>
+      <div class="herramientas__columna">
+        <h3 class="herramientas__encabezado">Desarrollo</h3>
+        <ul class="lista">
+          <li>HTML y CSS</li>
+          <li>JavaScript y TypeScript</li>
+          <li>Angular</li>
+          <li>Java</li>
+          <li>Git</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Contacto ====== -->
+  <section class="seccion" id="contacto">
+    <h2 class="etiqueta">Contacto</h2>
+    <p class="parrafo">¿Buscas a alguien para prácticas de UX? Escríbeme.</p>
+    <ul class="lista enlaces">
+      <li><a href="mailto:pablomartinezaxpe@gmail.com">pablomartinezaxpe@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/pablo-martinez-axpe">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/axpe.design">Instagram</a></li>
+      <li><a href="https://wa.me/34684094928?text=Hola%20Pablo%2C%20te%20escribo%20por%20tu%20portfolio">WhatsApp</a></li>
+      <li><a href="cv/CV_Pablo_Martinez_Axpe.pdf" download aria-label="Descargar CV en PDF">CV</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<script src="main.js"></script>
+<script src="portada.js"></script>
+<script src="avatar.js"></script>
+
+<aside class="pf" id="pf" aria-label="Probador de fuentes">
+  <button class="min" id="pf-min">ocultar</button>
+  <div class="cuerpo" style="display:flex;flex-direction:column;gap:6px">
+    <b>Titular · Poppins (elegida)</b>
+    <div class="fila" data-grupo="titulo"><button data-v="'Poppins',sans-serif|100%" aria-pressed="true" style="font-family:'Poppins'">Poppins</button></div>
+    <b>Máster y Deusto: posición</b>
+    <div class="fila" data-grupo="cred"><button data-v="centro" aria-pressed="true">Centro (actual)</button><button data-v="proyectos" aria-pressed="false">Bajo los proyectos</button><button data-v="sup-izq" aria-pressed="false">Esquina sup. izq.</button><button data-v="sup-der" aria-pressed="false">Esquina sup. der.</button><button data-v="inf-izq" aria-pressed="false">Esquina inf. izq.</button><button data-v="inf-der" aria-pressed="false">Esquina inf. der.</button><button data-v="barra-izq" aria-pressed="false">Barra: tras el menú</button><button data-v="barra-centro" aria-pressed="false">Barra: centro</button><button data-v="barra-der" aria-pressed="false">Barra: antes del estado</button><button data-v="borde" aria-pressed="false">Borde de la película</button><button data-v="cinta-borde-sup" aria-pressed="false">Cinta: borde de arriba ↔</button><button data-v="cinta-borde-inf" aria-pressed="false">Cinta: borde de abajo ↔</button><button data-v="cinta-barra" aria-pressed="false">Cinta: barra superior ↔</button><button data-v="cinta-ventana" aria-pressed="false">Cinta: bajo los proyectos ↔</button></div>
+    <b>Velocidad de la cinta</b>
+    <div class="deslizador"><span>lenta</span><input type="range" id="sl-cinta" min="8" max="80" step="1" value="40" style="flex:1;direction:rtl"><span>rápida</span></div>
+    <b>Escribir el titular</b>
+    <div class="fila" data-grupo="escribe"><button data-v="no" aria-pressed="true">No</button><button data-v="si" aria-pressed="false">Sí</button><button data-v="mira" aria-pressed="false">Sí + el avatar mira el texto</button><button data-v="otra" aria-pressed="false">↻ Escribir otra vez</button></div>
+    <b>Texto del titular (A1–A8 = las de ayer · 1–40 = las nuevas)</b>
+    <div class="fila" data-grupo="texto"><button data-v="0" aria-pressed="true">Original</button><button data-v="1" aria-pressed="false">A1 · Ahora estudio para diseñar lo que antes construía.</button><button data-v="2" aria-pressed="false">A2 · Ahora estudio para ser quien diseña las herramientas.</button><button data-v="3" aria-pressed="false">A3 · De construir herramientas a diseñarlas.</button><button data-v="4" aria-pressed="false">A4 · Estudio para diseñar las herramientas que antes pro…</button><button data-v="5" aria-pressed="false">A5 · Diseño las herramientas que antes construía.</button><button data-v="6" aria-pressed="false">A6 · Diseño sabiendo cómo se construye.</button><button data-v="7" aria-pressed="false">A7 · Diseño herramientas que la gente usa todos los días.</button><button data-v="8" aria-pressed="false">A8 · De programar herramientas a diseñarlas.</button><button data-v="9" aria-pressed="false">1 · Antes las programaba. Ahora las diseño.</button><button data-v="10" aria-pressed="false">2 · Del código a la interfaz.</button><button data-v="11" aria-pressed="false">3 · Primero aprendí a construirlas. Ahora aprendo a dis…</button><button data-v="12" aria-pressed="false">4 · Pasé de hacer que funcionen a decidir cómo funcionan.</button><button data-v="13" aria-pressed="false">5 · De escribir el código a dibujar la pantalla.</button><button data-v="14" aria-pressed="false">6 · Cambié el editor de código por Figma, pero no me ol…</button><button data-v="15" aria-pressed="false">7 · Vengo del otro lado de la pantalla.</button><button data-v="16" aria-pressed="false">8 · Diseño sabiendo cómo se construye.</button><button data-v="17" aria-pressed="false">9 · Diseño con un pie en el código.</button><button data-v="18" aria-pressed="false">10 · Sé lo que cuesta programar lo que diseño.</button><button data-v="19" aria-pressed="false">11 · Diseño cosas que se pueden construir.</button><button data-v="20" aria-pressed="false">12 · Hablo diseño y hablo código.</button><button data-v="21" aria-pressed="false">13 · Diseñador que entiende a los desarrolladores. Porq…</button><button data-v="22" aria-pressed="false">14 · Diseño pensando en quien lo usa y en quien lo prog…</button><button data-v="23" aria-pressed="false">15 · Diseño herramientas que la gente usa todos los días.</button><button data-v="24" aria-pressed="false">16 · Me interesa lo que pasa cuando alguien abre la apl…</button><button data-v="25" aria-pressed="false">17 · Hago que el trabajo de otros sea un poco más fácil.</button><button data-v="26" aria-pressed="false">18 · Diseño para quien no tiene tiempo de aprender a us…</button><button data-v="27" aria-pressed="false">19 · Herramientas que se entienden a la primera.</button><button data-v="28" aria-pressed="false">20 · Formularios, listados y permisos, pero pensados pa…</button><button data-v="29" aria-pressed="false">21 · Diseño lo que antes programaba.</button><button data-v="30" aria-pressed="false">22 · Código fuera, personas dentro.</button><button data-v="31" aria-pressed="false">23 · Del backend al usuario.</button><button data-v="32" aria-pressed="false">24 · Ingeniero de formación. Diseñador de vocación.</button><button data-v="33" aria-pressed="false">25 · Programar me enseñó a diseñar.</button><button data-v="34" aria-pressed="false">26 · Menos código, más criterio.</button><button data-v="35" aria-pressed="false">27 · Revelo ideas en pantallas.</button><button data-v="36" aria-pressed="false">28 · Encuadro problemas, revelo soluciones.</button><button data-v="37" aria-pressed="false">29 · Del negativo al producto.</button><button data-v="38" aria-pressed="false">30 · Antes construía el carrete. Ahora decido la foto.</button><button data-v="39" aria-pressed="false">31 · Diseño con la paciencia de quien revela en analógi…</button><button data-v="40" aria-pressed="false">32 · Llevo años arreglando interfaces que no diseñé. Ah…</button><button data-v="41" aria-pressed="false">33 · Después de programar cientos de formularios, quier…</button><button data-v="42" aria-pressed="false">34 · Sé por qué ese botón está ahí. Y si sobra, también.</button><button data-v="43" aria-pressed="false">35 · Me pasé al lado de los que deciden cómo se ve.</button><button data-v="44" aria-pressed="false">36 · ¿Y si quien diseña también supiera programarlo?</button><button data-v="45" aria-pressed="false">37 · ¿Quién decide cómo funciona una herramienta? Quier…</button><button data-v="46" aria-pressed="false">38 · Durante años construí lo que otros diseñaban. Ahor…</button><button data-v="47" aria-pressed="false">39 · Lo que más me gustaba de programar era decidir cóm…</button><button data-v="48" aria-pressed="false">40 · Me di cuenta de que me importaba más el usuario qu…</button></div>
+    <b>Subtítulo</b>
+    <div class="fila" data-grupo="subtitulo"><button data-v="-1" aria-pressed="true">El suyo</button><button data-v="0" aria-pressed="false">S0 · Vengo de construir… (original)</button><button data-v="1" aria-pressed="false">S1 · Vengo de programar…</button><button data-v="2" aria-pressed="false">S2 · formularios, listados y permisos</button><button data-v="3" aria-pressed="false">S3 · ingeniero reconvertido</button><button data-v="4" aria-pressed="false">S4 · entiendo lo que diseño</button><button data-v="5" aria-pressed="false">S5 · de ingeniero a diseñador</button><button data-v="6" aria-pressed="false">S6 · lo que más me gustaba</button><button data-v="7" aria-pressed="false">S7 · ahora pienso en las personas</button><button data-v="8" aria-pressed="false">S8 · antes recibía los diseños</button><button data-v="9" aria-pressed="false">S9 · sin sorpresas</button><button data-v="10" aria-pressed="false">S10 · la lógica y las personas</button><button data-v="11" aria-pressed="false">S11 · un par de años programando</button><button data-v="12" aria-pressed="false">S12 · Figma y Angular</button><button data-v="13" aria-pressed="false">S13 · busco prácticas</button><button data-v="14" aria-pressed="false">S14 · (sin subtítulo)</button></div>
+    <b>Titular partido</b>
+    <div class="fila" data-grupo="partido"><button data-v="no" aria-pressed="false">Todo igual</button><button data-v="si" aria-pressed="true">Frase larga normal + remate retro grande</button></div>
+    <b>Frase larga (solo con «Titular partido»): Poppins o la de sistema</b>
+    <div class="fila" data-grupo="intro"><button data-v="var(--fg-mono)|100%" aria-pressed="true">Igual que el sistema</button><button data-v="'Poppins',sans-serif|100%" aria-pressed="false" style="font-family:'Poppins'">Poppins</button></div>
+    <b>Tamaño de la frase larga</b>
+    <div class="deslizador"><input type="range" id="sl-intro" min="0.6" max="2" step="0.05" value="1" style="flex:1"><span id="sl-intro-v" style="min-width:52px;text-align:right;font-variant-numeric:tabular-nums"></span></div>
+    <b>Peso de la frase larga</b>
+    <div class="fila" data-grupo="intropeso"><button data-v="300" aria-pressed="false" style="font-weight:300">Fina</button><button data-v="400" aria-pressed="false" style="font-weight:400">Regular</button><button data-v="500" aria-pressed="true" style="font-weight:500">Media</button><button data-v="700" aria-pressed="false" style="font-weight:700">Negrita</button><button data-v="800" aria-pressed="false" style="font-weight:800">Muy negra</button></div>
+    <b>Peso del titular</b>
+    <div class="fila" data-grupo="peso"><button data-v="300" aria-pressed="false" style="font-weight:300">Fina</button><button data-v="400" aria-pressed="false" style="font-weight:400">Regular</button><button data-v="500" aria-pressed="true" style="font-weight:500">Media</button><button data-v="700" aria-pressed="false" style="font-weight:700">Negrita</button><button data-v="800" aria-pressed="false" style="font-weight:800">Muy negra</button></div>
+    <b>Tamaño del titular</b>
+    <div class="deslizador"><input type="range" id="sl-tam" min="0.6" max="3" step="0.05" value="1" style="flex:1"><span id="sl-tam-v" style="min-width:52px;text-align:right;font-variant-numeric:tabular-nums"></span></div>
+    <b>Mayúsculas</b>
+    <div class="fila" data-grupo="may"><button data-v="none" aria-pressed="true" style="">Normal</button><button data-v="uppercase" aria-pressed="false" style="">MAYÚSCULAS</button></div>
+    <b>Sistema (barra, hora, máster, rotulación, proyectos)</b>
+    <div class="fila" data-grupo="sistema"><button data-v="'IBM Plex Mono',monospace" aria-pressed="true" style="font-family:'IBM Plex Mono'">IBM Plex Mono</button><button data-v="'Space Mono',monospace" aria-pressed="false" style="font-family:'Space Mono'">Space Mono</button><button data-v="'Geist Mono',monospace" aria-pressed="false" style="font-family:'Geist Mono'">Geist Mono</button><button data-v="'Martian Mono',monospace" aria-pressed="false" style="font-family:'Martian Mono'">Martian Mono</button><button data-v="'JetBrains Mono',monospace" aria-pressed="false" style="font-family:'JetBrains Mono'">JetBrains Mono</button><button data-v="'Roboto Mono',monospace" aria-pressed="false" style="font-family:'Roboto Mono'">Roboto Mono</button><button data-v="'DM Mono',monospace" aria-pressed="false" style="font-family:'DM Mono'">DM Mono</button><button data-v="'Azeret Mono',monospace" aria-pressed="false" style="font-family:'Azeret Mono'">Azeret Mono</button><button data-v="'Inconsolata',monospace" aria-pressed="false" style="font-family:'Inconsolata'">Inconsolata</button><button data-v="'PT Mono',monospace" aria-pressed="false" style="font-family:'PT Mono'">PT Mono</button><button data-v="'Courier Prime',monospace" aria-pressed="false" style="font-family:'Courier Prime'">Courier Prime</button><button data-v="'Share Tech Mono',monospace" aria-pressed="false" style="font-family:'Share Tech Mono'">Share Tech Mono</button><button data-v="'VT323',monospace" aria-pressed="false" style="font-family:'VT323'">VT323 (píxel)</button><button data-v="'DotGothic16',monospace" aria-pressed="false" style="font-family:'DotGothic16'">DotGothic16 (píxel)</button><button data-v="'Doto',monospace" aria-pressed="false" style="font-family:'Doto'">Doto (puntos)</button><button data-v="'B612 Mono',monospace" aria-pressed="false" style="font-family:'B612 Mono'">B612 Mono (cabina de avión) ★</button><button data-v="'Red Hat Mono',monospace" aria-pressed="false" style="font-family:'Red Hat Mono'">Red Hat Mono ★</button><button data-v="'Spline Sans Mono',monospace" aria-pressed="false" style="font-family:'Spline Sans Mono'">Spline Sans Mono ★</button><button data-v="'Sometype Mono',monospace" aria-pressed="false" style="font-family:'Sometype Mono'">Sometype Mono ★</button><button data-v="'Chivo Mono',monospace" aria-pressed="false" style="font-family:'Chivo Mono'">Chivo Mono ★</button><button data-v="'Fira Code',monospace" aria-pressed="false" style="font-family:'Fira Code'">Fira Code ★</button><button data-v="'Xanh Mono',monospace" aria-pressed="false" style="font-family:'Xanh Mono'">Xanh Mono (serif) ★</button><button data-v="'Kode Mono',monospace" aria-pressed="false" style="font-family:'Kode Mono'">Kode Mono ★</button><button data-v="'Major Mono Display',monospace" aria-pressed="false" style="font-family:'Major Mono Display'">Major Mono Display ★</button><button data-v="'Silkscreen',monospace" aria-pressed="false" style="font-family:'Silkscreen'">Silkscreen (píxel) ★</button><button data-v="'Pixelify Sans',monospace" aria-pressed="false" style="font-family:'Pixelify Sans'">Pixelify Sans (≈ tickets, Chicago) ◆</button></div>
+    <b>Dónde va el máster</b>
+    <div class="fila" data-grupo="posmaster"><button data-v="debajo" aria-pressed="true">Debajo del titular</button><button data-v="win-tl" aria-pressed="false">Fotograma · arriba izquierda</button><button data-v="win-tr" aria-pressed="false">Fotograma · arriba derecha</button><button data-v="win-bl" aria-pressed="false">Fotograma · abajo izquierda</button><button data-v="win-br" aria-pressed="false">Fotograma · abajo derecha</button><button data-v="barra-izq" aria-pressed="false">Barra · junto al nombre</button><button data-v="barra-centro" aria-pressed="false">Barra · tras el menú</button><button data-v="barra-der" aria-pressed="false">Barra · junto al estado</button><button data-v="borde-sup" aria-pressed="false">Borde de película · arriba</button><button data-v="borde-inf" aria-pressed="false">Borde de película · abajo</button></div>
+    <b>Borde del fotograma</b>
+    <div class="fila" data-grupo="ficha"><button data-v="no" aria-pressed="true" style="">KODAK 400 ▸ 12A</button><button data-v="si" aria-pressed="false" style="">Datos de ficha</button></div>
+    <small>★ = de Pinterest · ◆ = de Fonts In Use · ▲ = Stranger Things (≈ alternativa gratis a la original). Página de prueba, no va a la web. Advercase no está porque es de pago o demo: se añade si dejas el archivo en WEB.</small>
+  </div>
+</aside>
+<script>
+window.__T=[["Ahora estudio para ser quien las diseña.", "Vengo de construir herramientas de gestión que otros usan en su trabajo todos los días."], ["Ahora estudio para diseñar lo que antes construía.", "Herramientas de gestión que otros usan en su trabajo todos los días."], ["Ahora estudio para ser quien diseña las herramientas.", "Antes era quien las construía: herramientas de gestión que otros usan en su trabajo todos los días."], ["De construir herramientas a diseñarlas.", "Vengo de hacer herramientas de gestión que otros usan a diario. Ahora estudio para ser quien las diseña."], ["Estudio para diseñar las herramientas que antes programaba.", "Como desarrollador, construía herramientas de gestión que otros usan en su trabajo todos los días."], ["Diseño las herramientas que antes construía.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Diseño sabiendo cómo se construye.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Diseño herramientas que la gente usa todos los días.", "Antes las programaba; por eso las diseño pensando también en quien tiene que construirlas."], ["De programar herramientas a diseñarlas.", "Ingeniero informático que ahora diseña la experiencia de lo que antes construía."], ["Antes las programaba. Ahora las diseño.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Del código a la interfaz.", "Vengo de programar formularios, listados y permisos. Ahora decido cómo funcionan y cómo se ven."], ["Primero aprendí a construirlas. Ahora aprendo a diseñarlas.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Pasé de hacer que funcionen a decidir cómo funcionan.", "Vengo de programar formularios, listados y permisos. Ahora decido cómo funcionan y cómo se ven."], ["De escribir el código a dibujar la pantalla.", "Ingeniero informático reconvertido a UX. Vengo de programar herramientas de gestión que otros usan a diario."], ["Cambié el editor de código por Figma, pero no me olvido de lo que hay detrás.", "Trabajé como desarrollador frontend. Lo que más me gustaba era decidir cómo tenía que funcionar todo."], ["Vengo del otro lado de la pantalla.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Diseño sabiendo cómo se construye.", "Vengo de programar formularios, listados y permisos. Ahora decido cómo funcionan y cómo se ven."], ["Diseño con un pie en el código.", "Antes recibía los diseños; ahora los hago, sabiendo lo que cuesta construirlos."], ["Sé lo que cuesta programar lo que diseño.", "Diseño interfaces que un desarrollador puede construir sin sorpresas."], ["Diseño cosas que se pueden construir.", "Diseño interfaces que un desarrollador puede construir sin sorpresas."], ["Hablo diseño y hablo código.", "Figma en una mano, Angular en la otra."], ["Diseñador que entiende a los desarrolladores. Porque lo fui.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Diseño pensando en quien lo usa y en quien lo programa.", "Hice herramientas de gestión para empresas. Ahora pienso en las personas que las usan."], ["Diseño herramientas que la gente usa todos los días.", "Vengo de programar formularios, listados y permisos. Ahora decido cómo funcionan y cómo se ven."], ["Me interesa lo que pasa cuando alguien abre la aplicación un lunes a las nueve.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Hago que el trabajo de otros sea un poco más fácil.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Diseño para quien no tiene tiempo de aprender a usar algo.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Herramientas que se entienden a la primera.", "Antes recibía los diseños; ahora los hago, sabiendo lo que cuesta construirlos."], ["Formularios, listados y permisos, pero pensados para personas.", "Hice herramientas de gestión para empresas. Ahora pienso en las personas que las usan."], ["Diseño lo que antes programaba.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Código fuera, personas dentro.", "Del código aprendí la lógica; del diseño, a pensar en las personas."], ["Del backend al usuario.", "Ingeniero informático reconvertido a UX. Vengo de programar herramientas de gestión que otros usan a diario."], ["Ingeniero de formación. Diseñador de vocación.", "Busco prácticas de UX para enero–junio de 2027."], ["Programar me enseñó a diseñar.", "Del código aprendí la lógica; del diseño, a pensar en las personas."], ["Menos código, más criterio.", "Antes recibía los diseños; ahora los hago, sabiendo lo que cuesta construirlos."], ["Revelo ideas en pantallas.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Encuadro problemas, revelo soluciones.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Del negativo al producto.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Antes construía el carrete. Ahora decido la foto.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Diseño con la paciencia de quien revela en analógico.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Llevo años arreglando interfaces que no diseñé. Ahora las diseño yo.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Después de programar cientos de formularios, quiero que dejen de odiarse.", "Ingeniero informático reconvertido a UX. Vengo de programar herramientas de gestión que otros usan a diario."], ["Sé por qué ese botón está ahí. Y si sobra, también.", "Desarrollador frontend pasado al diseño: entiendo lo que diseño porque sé cómo se programa."], ["Me pasé al lado de los que deciden cómo se ve.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["¿Y si quien diseña también supiera programarlo?", "Ingeniero informático reconvertido a UX. Vengo de programar herramientas de gestión que otros usan a diario."], ["¿Quién decide cómo funciona una herramienta? Quiero ser yo.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días."], ["Durante años construí lo que otros diseñaban. Ahora quiero ser quien lo diseña.", "Busco prácticas de UX para enero–junio de 2027."], ["Lo que más me gustaba de programar era decidir cómo debía funcionar. Así que me dediqué a eso.", "Busco prácticas de UX para enero–junio de 2027."], ["Me di cuenta de que me importaba más el usuario que el código.", "Ingeniero informático reconvertido a UX. Vengo de programar herramientas de gestión que otros usan a diario."]];window.__SUBS=["Vengo de construir herramientas de gestión que otros usan en su trabajo todos los días.", "Vengo de programar herramientas de gestión que otros usan en su trabajo todos los días.", "Vengo de programar formularios, listados y permisos. Ahora decido cómo funcionan y cómo se ven.", "Ingeniero informático reconvertido a UX. Vengo de programar herramientas de gestión que otros usan a diario.", "Desarrollador frontend pasado al diseño: entiendo lo que diseño porque sé cómo se programa.", "De ingeniero informático a diseñador UX.", "Trabajé como desarrollador frontend. Lo que más me gustaba era decidir cómo tenía que funcionar todo.", "Hice herramientas de gestión para empresas. Ahora pienso en las personas que las usan.", "Antes recibía los diseños; ahora los hago, sabiendo lo que cuesta construirlos.", "Diseño interfaces que un desarrollador puede construir sin sorpresas.", "Del código aprendí la lógica; del diseño, a pensar en las personas.", "Un par de años programando formularios, listados y permisos. Ahora los diseño.", "Figma en una mano, Angular en la otra.", "Busco prácticas de UX para enero–junio de 2027.", ""];window.__t=0;window.__sub=-1;
+(function(){
+  var R=document.documentElement.style;
+  var A=document.querySelectorAll('.fg-rebate--a span'),Bt=document.querySelectorAll('.fg-rebate--b span');
+  var orig=[].map.call(A,function(x){return x.textContent}).concat([].map.call(Bt,function(x){return x.textContent}));
+  var ficha=['ROLL 01 · 36 EXP · ISO 400','MADRID · 40.4168 N, 3.7038 W','UTC+1','PMA-2026 · 35MM','▸ 12A · ESCANEADO CON NLP','PORTFOLIO · Nº 001'];
+  var acc={
+    titulo:function(v){var p=v.split('|');R.setProperty('--f-titulo',p[0]);R.setProperty('--f-ancho',p[1])},
+    peso:function(v){R.setProperty('--f-peso',v)},
+    tam:function(v){R.setProperty('--f-tam',v)},
+    may:function(v){R.setProperty('--f-may',v);R.setProperty('--f-esp',v==='uppercase'?'0.02em':'0')},
+    sistema:function(v){R.setProperty('--fg-mono',v)},
+    escribe:function(v){
+      if(v==='otra'){ var m=(window.__tw&&window.__tw.modo)||'no'; setTimeout(function(){document.querySelectorAll('[data-grupo=escribe] button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===m)})},0); if(m!=='no') window.__tw.run(); return }
+      window.__tw=window.__tw||{}; window.__tw.modo=v;
+      if(v==='no'){ window.__tw.stop&&window.__tw.stop(); return }
+      window.__tw.run();
+    },
+    cred:function(v){
+      var cred=window.__cred||(window.__cred={el:document.querySelector('.fg-cred')}), el=cred.el;
+      if(!cred.home){cred.home=el.parentNode;cred.next=el.nextSibling;cred.html=el.innerHTML}
+      var cont=document.querySelector('.fg-contenido'), ven=document.querySelector('.fg-ventana'), bar=document.querySelector('.fg-bar'), fg=document.querySelector('.fg');
+      var sp=document.getElementById('cred-spacer'); if(sp) sp.remove(); var ct=document.getElementById('cred-cinta'); if(ct) ct.remove(); document.querySelectorAll('.fg-rebate').forEach(function(r){r.style.visibility=''}); var sp0=bar.querySelector('.fg-bar__sp'); if(sp0) sp0.style.display=''; var m0=document.querySelector('.fg-rebate--b span:nth-child(2)'); if(m0) m0.style.visibility='';
+      el.removeAttribute('style'); el.innerHTML=cred.html; cred.home.insertBefore(el,cred.next);
+      if(v==='centro') return;
+      var gap=parseFloat(getComputedStyle(cont).rowGap)||18;
+      var h=el.getBoundingClientRect().height+parseFloat(getComputedStyle(el).marginTop);
+      if(true){sp=document.createElement('div');sp.id='cred-spacer';sp.style.cssText='flex:none;width:1px;height:'+Math.max(0,h-gap)+'px';cont.insertBefore(sp,cont.firstChild)}
+      var una='Máster UX · UDIT &nbsp;/&nbsp; Ing. Informático · Deusto';
+      if(v.indexOf('cinta')===0){
+        el.style.display='none';
+        var item='Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;';
+        var mitad='<span>'+item.repeat(4)+'</span>';
+        ct=document.createElement('div');ct.id='cred-cinta';ct.className='cinta';ct.setAttribute('aria-label','Máster en Experiencia de Usuario, UDIT. Ingeniero Informático, Deusto.');
+        ct.innerHTML='<div class="cinta-in" aria-hidden="true">'+mitad+mitad+'</div>';
+        if(v==='cinta-borde-sup'){fg.appendChild(ct);ct.style.cssText+='top:30px;left:0;right:0;color:var(--fg-tinta);';document.querySelector('.fg-rebate--a').style.visibility='hidden'}
+        if(v==='cinta-borde-inf'){fg.appendChild(ct);ct.style.cssText+='bottom:42px;left:0;right:0;color:var(--fg-tinta);';document.querySelector('.fg-rebate--b').style.visibility='hidden'}
+        if(v==='cinta-ventana'){ven.appendChild(ct);ct.style.cssText+='bottom:12px;left:0;right:0;color:#b5aca2;'}
+        if(v==='cinta-barra'){var s2=bar.querySelector('.fg-bar__sp');s2.style.display='none';bar.insertBefore(ct,s2);ct.style.cssText+='position:relative;flex:1;min-width:0;color:#a39a90;'}
+        return}
+      if(v==='proyectos'){ven.appendChild(el);el.style.cssText='position:absolute;z-index:3;margin:0;bottom:8px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap';return}
+      if(v.indexOf('sup')===0||v.indexOf('inf')===0){ven.appendChild(el);
+        el.style.cssText='position:absolute;z-index:3;margin:0;'+(v.indexOf('sup')===0?'top:22px;':'bottom:22px;')+(v.slice(-3)==='izq'?'left:26px;text-align:left;':'right:26px;text-align:right;');return}
+      if(v.indexOf('barra')===0){el.innerHTML=una;el.style.cssText='margin:0;font-size:12px;color:#a39a90;white-space:nowrap;';
+        var sp2=bar.querySelector('.fg-bar__sp');
+        if(v==='barra-izq'){bar.insertBefore(el,sp2)}
+        else if(v==='barra-der'){bar.insertBefore(el,sp2.nextSibling)}
+        else{bar.appendChild(el);el.style.cssText+='position:absolute;left:50%;transform:translateX(-50%);'}
+        return}
+      if(v==='borde'){el.innerHTML=una;fg.appendChild(el);el.style.cssText='position:absolute;z-index:3;margin:0;bottom:44px;left:50%;transform:translateX(-50%);font-size:12px;line-height:1;color:var(--fg-tinta);white-space:nowrap;';
+        var mid=document.querySelector('.fg-rebate--b span:nth-child(2)');if(mid)mid.style.visibility='hidden';return}
+    },
+    pinta_texto:function(){var t=window.__T[window.__t];
+      document.querySelector('.h1-b').textContent=t[0];
+      document.querySelector('.h1-a').textContent=window.__sub>=0?window.__SUBS[window.__sub]:t[1];
+      document.body.classList.add('remate-arriba')},
+    subtitulo:function(v){window.__tw&&window.__tw.stop&&window.__tw.stop();window.__sub=+v;acc.pinta_texto();if(window.__tw&&window.__tw.modo&&window.__tw.modo!=='no')setTimeout(window.__tw.run,30)},
+    texto:function(v){window.__tw&&window.__tw.stop&&window.__tw.stop();window.__t=+v;acc.pinta_texto();if(window.__tw&&window.__tw.modo&&window.__tw.modo!=='no')setTimeout(window.__tw.run,30);
+      if(v!=='0'&&!document.body.classList.contains('partido')){var b=document.querySelector('[data-grupo=partido] [data-v=si]');if(b)b.click()}},
+    posmaster:function(v){
+      var c=acc._cred;if(!c){c=acc._cred={el:document.querySelector('.fg-cred')};c.home=c.el.parentNode;c.next=c.el.nextSibling;c.html=c.el.innerHTML}
+      var el=c.el;el.className='fg-cred';el.innerHTML=c.html;
+      document.querySelectorAll('.fg-rebate span.oculto').forEach(function(x){x.classList.remove('oculto')});
+      var linea='Máster en Experiencia de Usuario · UDIT &nbsp;·&nbsp; Ingeniero Informático · Deusto';
+      if(v==='debajo'){c.home.insertBefore(el,c.next);return}
+      if(v.indexOf('win')===0){document.querySelector('.fg-ventana').appendChild(el);el.classList.add('pos-'+v);return}
+      if(v.indexOf('barra')===0){el.innerHTML=linea;el.classList.add('en-barra');var bar=document.querySelector('.fg-bar');
+        if(v==='barra-izq')bar.insertBefore(el,document.querySelector('.fg-bar__nav'));
+        else if(v==='barra-centro')bar.insertBefore(el,document.querySelector('.fg-bar__sp'));
+        else bar.insertBefore(el,document.querySelector('.fg-bar__status'));return}
+      var reb=document.querySelector(v==='borde-sup'?'.fg-rebate--a':'.fg-rebate--b'),mid=reb.children[1];
+      el.innerHTML=linea;el.classList.add('en-borde');mid.classList.add('oculto');reb.insertBefore(el,mid)},
+    partido:function(v){document.body.classList.toggle('partido',v==='si')},
+    intro:function(v){var p=v.split('|');R.setProperty('--f-intro',p[0]);R.setProperty('--f-intro-ancho',p[1])},
+    introtam:function(v){R.setProperty('--f-intro-tam',v)},
+    intropeso:function(v){R.setProperty('--f-intro-peso',v)},
+    ficha:function(v){var t=v==='si'?ficha:orig;[].forEach.call(A,function(x,i){x.textContent=t[i]});[].forEach.call(Bt,function(x,i){x.textContent=t[3+i]})}
+  };
+  document.querySelectorAll('.pf .fila').forEach(function(f){f.querySelectorAll('button').forEach(function(b){b.onclick=function(){
+    acc[f.dataset.grupo](b.dataset.v);
+    f.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}})});
+  function desl(id,varName,sel){var el=document.getElementById(id),out=document.getElementById(id+'-v');
+    function pinta(){R.setProperty(varName,el.value);var t=document.querySelector(sel);out.textContent=t?Math.round(parseFloat(getComputedStyle(t).fontSize))+' px':''}
+    el.addEventListener('input',pinta);document.querySelectorAll('.pf button').forEach(function(b){b.addEventListener('click',function(){setTimeout(pinta,30)})});setTimeout(pinta,300)}
+  var slc=document.getElementById('sl-cinta');slc.addEventListener('input',function(){R.setProperty('--cinta-dur',slc.value+'s')});
+  desl('sl-tam','--f-tam','body.partido .h1-b, body:not(.partido) .fg h1');
+  desl('sl-intro','--f-intro-tam','.fg h1');
+  document.getElementById('pf-min').onclick=function(){var p=document.getElementById('pf');p.classList.toggle('cerrado');this.textContent=p.classList.contains('cerrado')?'fuentes':'ocultar'};
+})();
+
+(function(){
+  var tw=window.__tw=window.__tw||{modo:'no'}, timer=0, quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function partes(){var a=document.querySelector('.h1-a'),b=document.querySelector('.h1-b');
+    return document.body.classList.contains('remate-arriba')?[b,a]:[a,b]}
+  function limpiar(){clearTimeout(timer);var h=document.querySelector('.fg h1');
+    partes().forEach(function(el){if(el.dataset.full!=null){el.textContent=el.dataset.full;delete el.dataset.full}});
+    h.removeAttribute('aria-label')}
+  tw.stop=function(){limpiar();if(window.avatarHabla)window.avatarHabla(null)};
+  tw.run=function(){
+    limpiar(); if(quieto||tw.modo==='no') return;
+    var h=document.querySelector('.fg h1'), ps=partes();
+    h.setAttribute('aria-label',ps.map(function(e){return e.textContent}).join(' '));
+    ps.forEach(function(el){el.dataset.full=el.textContent;el.innerHTML='<span class="tw-vis" aria-hidden="true"></span><span class="tw-cur" aria-hidden="true"></span><span class="tw-hid" aria-hidden="true">'+el.dataset.full+'</span>'});
+    var i=0,k=0;
+    function paso(){
+      var el=ps[k]; if(!el) return; var full=el.dataset.full;
+      i++; el.querySelector('.tw-vis').textContent=full.slice(0,i); el.querySelector('.tw-hid').textContent=full.slice(i);
+      if(window.avatarHabla)window.avatarHabla(full.charAt(i-1));
+      if(tw.modo==='mira'&&window.avatarMira){var c=el.querySelector('.tw-cur').getBoundingClientRect();window.avatarMira(c.left,c.top+c.height/2,900)}
+      if(i>=full.length){ el.textContent=full; delete el.dataset.full; k++; i=0;
+        if(k<ps.length){ var sig=ps[k]; timer=setTimeout(paso,450); return }
+        h.removeAttribute('aria-label'); if(window.avatarHabla)window.avatarHabla('.'); return }
+      var ch=full.charAt(i-1); timer=setTimeout(paso, /[.,:;]/.test(ch)?260:(ch===' '?55:32));
+    }
+    var espera=Math.max(250,2700-performance.now());
+    timer=setTimeout(paso,espera);
+  };
+})();
+/* arranque-cinta */ setTimeout(function(){var b=document.querySelector('[data-grupo=cred] [data-v=cinta-barra]');if(b)b.click()},50);
+</script>
+</body>
+</html>
