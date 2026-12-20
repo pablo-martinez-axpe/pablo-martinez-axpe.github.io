@@ -209,5 +209,92 @@
     setTimeout(function () { estado.textContent = textoEstado; }, 2650);
   }
 
+  // Titular que se escribe solo al cargar, con el avatar hablando y mirando el texto:
+  // primero «Hola, me llamo Pablo.»; salta de línea, esa frase sube y se desvanece, y sigue el titular y la frase de debajo.
+  // El texto completo está siempre en la página (buscadores y lectores de pantalla lo leen entero);
+  // el texto final ocupa su sitio sin verse y lo que se escribe va encima, para que nada salte.
+  (function () {
+    if (quieto.matches || actual !== 0) return;
+    var h1 = document.querySelector('#inicio h1'), sub = document.querySelector('#inicio .cr-sub');
+    var partes = [h1, sub].filter(Boolean);
+    if (!partes.length) return;
+    var timer = 0, terminado = false;
+    // mientras se escanea, el avatar duerme y las pantallas de los proyectos están apagadas
+    var pantallas = document.querySelector('#inicio .fg-proyectos');
+    window.avatarEsperaBocadillo = true;
+    if (window.avatarDuerme) window.avatarDuerme(true);
+    if (pantallas) pantallas.classList.add('apagadas');
+    function encender() {
+      if (!pantallas || !pantallas.classList.contains('apagadas')) return;
+      [].forEach.call(pantallas.children, function (li, n) { li.style.animationDelay = (n * 180) + 'ms'; li.classList.add('glitch'); });
+      pantallas.classList.remove('apagadas');
+      setTimeout(function () { if (window.avatarMuestraBocadillo) window.avatarMuestraBocadillo(); }, 1600);
+    }
+    partes.forEach(function (el) {
+      el.dataset.full = el.textContent;
+      el.setAttribute('aria-label', el.dataset.full);
+      el.classList.add('tw');
+      el.innerHTML = '<span class="tw-hold" aria-hidden="true">' + el.dataset.full + '</span>' +
+        '<span class="tw-capa" aria-hidden="true"><span class="tw-vis"></span><span class="tw-cur"></span></span>';
+    });
+    function fijar(el) {
+      if (el.dataset.full == null) return;
+      el.textContent = el.dataset.full; delete el.dataset.full;
+      el.removeAttribute('aria-label'); el.classList.remove('tw', 'escribiendo');
+    }
+    function terminar() {
+      if (terminado) return; terminado = true;
+      clearTimeout(timer); clearTimeout(despertar); partes.forEach(fijar);
+      if (window.avatarHabla) window.avatarHabla(null);
+      if (window.avatarDuerme) window.avatarDuerme(false);
+      encender();
+    }
+    function mirar(el) {
+      if (!window.avatarMira) return;
+      var c = el.querySelector('.tw-cur').getBoundingClientRect();
+      window.avatarMira(c.left, c.top + c.height / 2, 900);
+    }
+    // escribe «texto» en el elemento; si «borrar», lo borra después
+    function escribir(el, texto, borrar, luego) {
+      var vis = el.querySelector('.tw-vis'), i = 0;
+      el.classList.add('escribiendo');
+      (function letra() {
+        i++; vis.textContent = texto.slice(0, i);
+        var ch = texto.charAt(i - 1);
+        if (window.avatarHabla) window.avatarHabla(ch);
+        mirar(el);
+        if (i < texto.length) { timer = setTimeout(letra, /[.,:;]/.test(ch) ? 260 : (ch === ' ' ? 55 : 32)); return; }
+        if (window.avatarHabla) window.avatarHabla('.');
+        if (!borrar) { el.classList.remove('escribiendo'); return luego(); }
+        // «salto de línea»: la frase sube una línea y se desvanece, y se sigue escribiendo debajo
+        timer = setTimeout(function () {
+          var ida = document.createElement('span');
+          ida.className = 'tw-saludo'; ida.textContent = texto;
+          el.querySelector('.tw-capa').appendChild(ida);
+          vis.textContent = '';
+          void ida.offsetWidth; ida.classList.add('se-va');
+          setTimeout(function () { ida.remove(); }, 1400);
+          timer = setTimeout(luego, 380);
+        }, 850);
+      })();
+    }
+    // al terminar el escaneo se despierta, y un momento después empieza a hablar
+    var despertar = setTimeout(function () { if (window.avatarDuerme) window.avatarDuerme(false); }, 2650);
+    timer = setTimeout(function () {
+      escribir(h1, 'Hola, me llamo Pablo.', true, function () {
+        escribir(h1, h1.dataset.full, false, function () {
+          fijar(h1);
+          if (!sub) return terminar();
+          timer = setTimeout(function () {
+            escribir(sub, sub.dataset.full, false, function () { fijar(sub); terminar(); });
+          }, 450);
+        });
+      });
+    }, 3500);
+    // si el visitante se va a otra foto, se completa de golpe
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-ir]')) terminar(); });
+    addEventListener('keydown', function (e) { if (/^Arrow/.test(e.key)) terminar(); });
+  })();
+
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(montar, 120); });
 })();

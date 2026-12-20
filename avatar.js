@@ -92,9 +92,9 @@
     parp.style.opacity = i ? 1 : 0;
     parp.style.backgroundPosition = '0 ' + (i / (PN - 1) * 100) + '%';
   }
-  var blinking = false;
+  var blinking = false, dormido = false;
   function blinkOnce() {
-    if (blinking) return;
+    if (blinking || dormido) return;
     blinking = true;
     var T1 = 85, TH = 35, T2 = 115, t0 = performance.now();
     function st(now) {
@@ -114,6 +114,34 @@
     setTimeout(doBlink, 2800 + Math.random() * 3500);
   }
   if (!reduce) setTimeout(doBlink, 1800);
+
+  // Dormido: ojos cerrados y unas «z» flotando (mientras se escanea la portada).
+  // Al despertar abre los ojos de una vez, mirando al frente.
+  // Uso desde otro script: window.avatarDuerme(true) / window.avatarDuerme(false)
+  var escena = av.closest('.av-escena'), zzz = null;
+  window.avatarDuerme = function (on) {
+    if (reduce) return;
+    if (on) {
+      dormido = true; pset(1); av.classList.add('dormido'); tx = ty = 0;
+      if (escena && !zzz) {
+        zzz = document.createElement('span'); zzz.className = 'av-zzz'; zzz.setAttribute('aria-hidden', 'true');
+        zzz.innerHTML = '<i>z</i><i>z</i><i>z</i>'; escena.appendChild(zzz);
+      }
+      return;
+    }
+    if (!dormido) return;
+    av.classList.remove('dormido');
+    if (zzz) { zzz.classList.add('fuera'); var z = zzz; zzz = null; setTimeout(function () { z.remove(); }, 400); }
+    // abre los ojos de una vez, mirando al frente
+    tx = ty = cx = cy = 0; lastMove = performance.now(); holdUntil = lastMove + 1500;
+    var ta = performance.now();
+    (function abre(now) {
+      var u = Math.min(1, (now - ta) / 340), e = 1 - Math.pow(1 - u, 2);
+      pset(1 - e);
+      if (u < 1) return requestAnimationFrame(abre);
+      pset(0); dormido = false;
+    })(ta);
+  };
 
   // Sonrisa: fotogramas interpolados entre neutra (0) y completa (15)
   var boca = $('av-boca'), NF = 16, pos = 0, goal = 0, from = 0, t0 = 0, dur = 1, raf = 0, delayT = 0;
@@ -233,7 +261,9 @@
   if (bocadillo) {
     av.addEventListener('click', function () { tocado = true; bocadillo.classList.remove('show'); });
     bocadillo.addEventListener('click', function () { av.click(); });
-    setTimeout(function () { if (!tocado) bocadillo.classList.add('show'); }, 1500);
+    // si otro script lo pide (la portada, que antes duerme y habla), espera a que lo muestre él
+    window.avatarMuestraBocadillo = function () { if (!tocado) bocadillo.classList.add('show'); };
+    setTimeout(function () { if (!tocado && !window.avatarEsperaBocadillo) bocadillo.classList.add('show'); }, 1500);
   }
 
   mute.addEventListener('click', function () {
