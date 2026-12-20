@@ -256,7 +256,7 @@
     function mirar(el) {
       if (!window.avatarMira) return;
       var c = el.querySelector('.tw-cur').getBoundingClientRect();
-      window.avatarMira(c.left, c.top + c.height / 2, 900);
+      window.avatarMira(c.left, c.top + c.height / 2, 1400);
     }
     // escribe «texto» en el elemento; si «borrar», lo borra después
     function escribir(el, texto, borrar, luego) {

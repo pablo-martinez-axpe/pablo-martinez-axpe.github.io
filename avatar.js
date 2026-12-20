@@ -17,6 +17,9 @@
   var EX = 1.7, EYD = 0.8, EYU = 0.9;
   var tx = 0, ty = 0, cx = 0, cy = 0, near = false;
   var lastMove = -1e9, holdUntil = 0, nextIdle = 0;
+  // Mientras otro script manda la mirada (al hablar, al despertar), el cursor no la mueve
+  var bloqueo = 0;
+  function bloqueada() { return performance.now() < bloqueo; }
   function aim(x, y) {
     var r = av.getBoundingClientRect();
     var ox = r.left + r.width * 0.5, oy = r.top + r.height * 0.52;
@@ -27,6 +30,7 @@
   }
   // Con ratón: mira al cursor y sonríe un poco cuando está cerca
   addEventListener('pointermove', function (e) {
+    if (bloqueada()) return;
     if (e.pointerType === 'mouse' || e.buttons) {
       lastMove = performance.now();
       var m = aim(e.clientX, e.clientY);
@@ -36,12 +40,13 @@
   });
   // En móvil o tableta: los ojos van un momento al punto que tocas
   addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'mouse') return;
+    if (e.pointerType === 'mouse' || bloqueada()) return;
     aim(e.clientX, e.clientY);
     lastMove = performance.now();
     holdUntil = lastMove + 1600;
   });
   document.addEventListener('pointerleave', function () {
+    if (bloqueada()) return;
     tx = 0; ty = 0;
     if (near) { near = false; setSmile(false); }
   });
@@ -72,10 +77,10 @@
   // (por ejemplo, el titular mientras se escribe)
   window.avatarMira = function (x, y, ms) {
     if (reduce) return;
-    aim(x, y); lastMove = performance.now(); holdUntil = lastMove + (ms || 1200);
+    aim(x, y); lastMove = performance.now(); holdUntil = lastMove + (ms || 1200); bloqueo = holdUntil;
   };
   // Si el cursor sale de la ventana, empieza a mirar a su aire enseguida
-  document.addEventListener('mouseleave', function () { lastMove = -1e9; nextIdle = 0; });
+  document.addEventListener('mouseleave', function () { if (bloqueada()) return; lastMove = -1e9; nextIdle = 0; });
   function tick() {
     var m = av.classList.contains('music'), gx = m ? 0 : tx, gy = m ? 0 : ty;
     cx += (gx - cx) * 0.18; cy += (gy - cy) * 0.18;
@@ -133,7 +138,7 @@
     av.classList.remove('dormido');
     if (zzz) { zzz.classList.add('fuera'); var z = zzz; zzz = null; setTimeout(function () { z.remove(); }, 400); }
     // abre los ojos de una vez, mirando al frente
-    tx = ty = cx = cy = 0; lastMove = performance.now(); holdUntil = lastMove + 1500;
+    tx = ty = cx = cy = 0; lastMove = performance.now(); holdUntil = bloqueo = lastMove + 1500;
     var ta = performance.now();
     (function abre(now) {
       var u = Math.min(1, (now - ta) / 340), e = 1 - Math.pow(1 - u, 2);
