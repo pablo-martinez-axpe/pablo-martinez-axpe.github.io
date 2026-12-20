@@ -48,6 +48,25 @@
   .v4 .fg-cred{display:none}
   /* 5 · texto que se alterna */
   .v5 .fg-estado-movil{display:none}
+  /* 8 · antetítulo */
+  .v8 .fg-cred{margin:0 0 8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-tinta)}
+  /* 9 · fichas */
+  .v9 .fg-cred{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .v9 .fg-cred span{border:1px solid #4a423b;border-radius:999px;padding:3px 9px;font-size:10.5px;color:#d8d0c6}
+  /* 10 · fijo en el borde de la película */
+  .v10 .fg-cred{display:none}
+  .v10 .fg-rebate--a{color:var(--fg-tinta)}
+  .v10 .fg-rebate--a span{display:inline!important}
+  /* 11 · bajo el nombre en la barra */
+  .v11 .fg-bar__name{display:flex;flex-direction:column;line-height:1.15}
+  .v11 .fg-bar__name small{white-space:nowrap;font-size:9.5px;color:var(--fg-gris);font-weight:400}
+  .v11 .fg-cred{display:none}
+  .v11 .fg-bar__nav a{white-space:nowrap}
+  /* 12 · se escribe a máquina */
+  .v12 .fg-cred .cur{display:inline-block;width:.55em;border-bottom:1px solid var(--fg-tinta);animation:m-cur 1s steps(1) infinite}
+  @keyframes m-cur{50%{opacity:0}}
+  /* 13 · sin máster */
+  .v13 .fg-cred{display:none}
 }
 </style>
 </head>
@@ -257,7 +276,7 @@
 
 <script>
 (function(){
-  var v=(location.search.match(/v=(\d)/)||[])[1]||'6';
+  var v=(location.search.match(/v=(\d+)/)||[])[1]||'6';
   document.body.classList.add('v'+v);
   var ITEM='Máster en Experiencia de Usuario · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;', mitad='<span>'+ITEM.repeat(4)+'</span>';
   var fg=document.querySelector('.fg'), bar=document.querySelector('.fg-bar');
@@ -274,6 +293,15 @@
       var F=['Máster en Experiencia de Usuario · UDIT','Ingeniero Informático · Deusto','Buscando prácticas de UX · enero–junio 2027'],i=0;
       c.textContent=F[0];c.style.color='var(--fg-tinta)';
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function(){c.classList.add('fuera');setTimeout(function(){i=(i+1)%F.length;c.textContent=F[i];c.classList.remove('fuera')},380)},3000)}
+  if(v==='7'){document.querySelector('.fg-cred').textContent='Máster en Experiencia de Usuario · UDIT'}
+  if(v==='8'){var c8=document.querySelector('.fg-cred'),h=document.querySelector('.fg h1');c8.innerHTML='Máster UX · UDIT &nbsp;✦&nbsp; Ing. Informático';h.parentNode.insertBefore(c8,h)}
+  if(v==='9'){document.querySelector('.fg-cred').innerHTML='<span>Máster en UX · UDIT</span><span>Ingeniero Informático · Deusto</span>'}
+  if(v==='10'){document.querySelector('.fg-rebate--a').innerHTML='<span>MÁSTER UX · UDIT</span><span>▸</span><span>ING. INFORMÁTICO · DEUSTO</span>'}
+  if(v==='11'){document.querySelector('.fg-bar__name').innerHTML='pablo.axpe<small>Máster UX · UDIT</small>'}
+  if(v==='12'){var c12=document.querySelector('.fg-cred'),T=['Máster en Experiencia de Usuario · UDIT','Ingeniero Informático · Deusto'];
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){c12.innerHTML=T.join('<br>')}else{
+      c12.innerHTML='<span class="txt"></span><span class="cur"></span>';var t=c12.querySelector('.txt'),l=0,k=0;
+      setTimeout(function paso(){if(l>=T.length){return}if(k<=T[l].length){t.innerHTML=T.slice(0,l).join('<br>')+(l?'<br>':'')+T[l].slice(0,k);k++;setTimeout(paso,45)}else{l++;k=0;setTimeout(paso,350)}},1200)}}
 })();
 </script>
 </body>
