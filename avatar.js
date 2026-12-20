@@ -254,6 +254,13 @@
   function stopMusic() { clearInterval(timer); }
 
   av.addEventListener('click', function () {
+    // Si el avatar lleva a una sección (data-ir), al pulsarlo asiente y sonríe;
+    // de llevar a la sección se encarga carrete.js. El modo música queda sin usar.
+    if (av.dataset.ir != null) {
+      var t0 = $('av-tilt'); t0.classList.remove('nod'); void t0.offsetWidth; if (!reduce) t0.classList.add('nod');
+      setSmile(true); setTimeout(function () { setSmile(near); }, 900);
+      return;
+    }
     var on = av.classList.toggle('music');
     if (on) window.avatarHabla(null);
     var tl = $('av-tilt');
