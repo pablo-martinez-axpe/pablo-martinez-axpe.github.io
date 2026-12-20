@@ -1,0 +1,213 @@
+/* Carrete · la web es una tira de película
+   Cada sección es una foto (1, 2, 3…). Al navegar salta el obturador con flash
+   y la película avanza hasta la foto elegida. Bordes como en un negativo real:
+   marca y número arriba; código DX, número y medio número abajo.
+   Con movimiento reducido, se salta directamente y sin sonido de arrastre. */
+
+(function () {
+  var movil = matchMedia('(max-width: 700px)');
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  var cr = document.getElementById('cr'), tira = document.getElementById('tira');
+  var U = [].slice.call(tira.children);
+  var fotos = U.filter(function (u) { return u.dataset.foto; });
+  var PAD = U.indexOf(fotos[0]);
+  // Decidido en el probador del carrete (20 dic): avance suave, obturador + flash y sonido de réflex de palanca
+  var sonidoActivo = true;
+  var actual = 0, pos = 0, ocupado = false;
+
+  // Perforaciones y rótulos de cada tramo, como en la portada de antes
+  // Código de barras DX, como en el negativo: un bloque de inicio, arriba (junto a las perforaciones)
+  // una fila de rayitas regulares que marcan el paso, abajo (junto al filo) los datos, que se juntan
+  // en bloques de distinto largo, y un bloque de cierre. Es el mismo código repetido en toda la película.
+  var BITS = '1101001110100110010111010011011001011101';
+  function dx(largo, _semilla, vertical) {
+    var h = 13, paso = 5, rects = '';
+    function rect(x, y, w, alto) {   // x = a lo largo de la película, y = a lo ancho (0 = junto a las perforaciones)
+      rects += vertical ? '<rect x="' + y + '" y="' + x + '" width="' + alto + '" height="' + w + '"/>' : '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + alto + '"/>';
+    }
+    var inicio = paso * 3, cierre = paso * 1.6, n = Math.max(4, Math.floor((largo - inicio - cierre - paso) / paso));
+    rect(0, 0, inicio, h);                                   // bloque de inicio
+    var x0 = inicio + paso * .6, k, ini = -1;
+    for (k = 0; k < n; k++) rect(x0 + k * paso, 0, paso * .5, h * .46);   // rayitas del paso
+    for (k = 0; k <= n; k++) {                               // datos: los 1 seguidos forman un bloque
+      var uno = k < n && BITS[k % BITS.length] === '1';
+      if (uno && ini < 0) ini = k;
+      if (!uno && ini >= 0) { rect(x0 + ini * paso, h * .56, (k - ini) * paso - paso * .35, h * .44); ini = -1; }
+    }
+    rect(x0 + n * paso + paso * .2, 0, cierre, h);           // bloque de cierre
+    var total = x0 + n * paso + paso * .2 + cierre;
+    var wh = vertical ? 'width="' + h + '" height="' + total + '"' : 'width="' + total + '" height="' + h + '"';
+    return '<svg class="cr-dx" ' + wh + ' fill="currentColor" aria-hidden="true">' + rects + '</svg>';
+  }
+
+  // Perforaciones y rótulos de cada tramo
+  function montar() {
+    var W = cr.clientWidth, H = cr.clientHeight, v = movil.matches, L = v ? H : W;
+    document.documentElement.style.setProperty('--u-ancho', W + 'px');
+    document.documentElement.style.setProperty('--u-alto', H + 'px');
+    var n = Math.floor(L / (v ? 32 : 36)), p = v ? 'top' : 'left';
+    function en(pc) { return p + ':' + pc + '%'; }
+    U.forEach(function (u, k) {
+      [].slice.call(u.querySelectorAll('.cr-perfs,.cr-rot')).forEach(function (x) { x.remove(); });
+      // las fotos van del 1 al total; antes, el principio del carrete (00 y 0)
+      var num = k - PAD + 1, n0 = num < 1 ? (num === 0 ? '0' : '00') : String(num);
+      ['a', 'b'].forEach(function (lado) {
+        var f = document.createElement('div'); f.className = 'cr-perfs cr-perfs--' + lado; f.setAttribute('aria-hidden', 'true');
+        f.innerHTML = '<i></i>'.repeat(Math.max(0, n));
+        u.appendChild(f);
+        var r = document.createElement('div'); r.className = 'cr-rot cr-rot--' + lado; r.setAttribute('aria-hidden', 'true');
+        if (lado === 'a') {
+          r.innerHTML = '<span style="' + en(5) + '">COLOR 400</span><span style="' + en(88) + '">' + n0 + '</span>';
+        } else {
+          var seg = Math.round(L * .3);
+          r.innerHTML = '<span style="' + en(1.5) + '">' + n0 + '</span>' +
+            '<span style="' + en(3.5) + '">' + dx(seg, k * 2 + 1, v) + '</span>' +
+            '<span class="cr-na" style="' + en(47) + '">' + n0 + 'A</span>' +
+            '<span style="' + en(50.5) + '">' + dx(seg, k * 2 + 2, v) + '</span>';
+        }
+        u.appendChild(r);
+      });
+    });
+    colocar(actual, false);
+  }
+
+  function destino(i) {
+    var u = U[PAD + i];
+    if (movil.matches) return -(u.offsetTop);
+    return cr.clientWidth / 2 - (u.offsetLeft + u.offsetWidth / 2);
+  }
+  function tr(v) { return movil.matches ? 'translateY(' + v + 'px)' : 'translateX(' + v + 'px)'; }
+  function marcar(i) {
+    U.forEach(function (u) { u.classList.remove('actual'); });
+    U[PAD + i].classList.add('actual');
+    fotos.forEach(function (f, k) { f.inert = k !== i; });
+    [].forEach.call(document.querySelectorAll('.fg-bar__nav a'), function (a) { a.setAttribute('aria-current', +a.dataset.ir === i); });
+  }
+  function colocar(i, animar) { pos = destino(i); tira.style.transform = tr(pos); marcar(i); }
+
+  // ---------- Sonido (sintetizado, sin archivos) ----------
+  var ac;
+  function ctx() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch (e) { return null; } }
+  // ráfaga de ruido filtrado: clics, cortinillas, plástico
+  function ruido(cuando, dur, vol, frec, q) {
+    var c = ctx(); if (!c) return;
+    var n = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (var k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 3);
+    var s = c.createBufferSource(); s.buffer = b;
+    var f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = frec; f.Q.value = q || 1.2;
+    var g = c.createGain(); g.gain.value = vol;
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(c.currentTime + cuando / 1000);
+  }
+  // golpe grave: el espejo de la réflex, el carro del proyector
+  function golpe(cuando, frec, dur, vol) {
+    var c = ctx(); if (!c) return;
+    var t = c.currentTime + cuando / 1000, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(frec, t); o.frequency.exponentialRampToValueAtTime(frec * .45, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + .02);
+  }
+  function tics(dur, cada, vol, frec, azar) { for (var t = 0; t < dur; t += cada * (azar ? .7 + Math.random() * .6 : 1)) ruido(t, .016, vol, frec * (azar ? .85 + Math.random() * .3 : 1), 2); }
+
+  var SONIDOS = {
+    reflex: {      // espejo que sube, cortinilla, y la palanca arrastrando con su carraca
+      disparo: function () { golpe(0, 140, .05, .5); ruido(0, .04, .9, 2600); ruido(80, .06, .7, 1700); golpe(85, 110, .05, .35); },
+      arrastre: function (dur) { tics(dur, 42, .35, 4200); ruido(dur - 20, .03, .5, 2000); }
+    }
+  };
+  function sonar(que, dur) { if (!sonidoActivo) return; try { SONIDOS.reflex[que](dur); } catch (e) {} }
+
+  // ---------- Disparo ----------
+  function disparar(listo) {
+    if (quieto.matches) return listo();
+    var foto = U[PAD + actual].querySelector('.cr-foto');
+    var o = foto.querySelector('.cr-obt') || foto.appendChild(Object.assign(document.createElement('div'), { className: 'cr-obt' }));
+    var fl = foto.querySelector('.cr-flash') || foto.appendChild(Object.assign(document.createElement('div'), { className: 'cr-flash' }));
+    o.classList.remove('dispara'); void o.offsetWidth; o.classList.add('dispara'); sonar('disparo');
+    fl.classList.remove('dispara'); void fl.offsetWidth; fl.classList.add('dispara');
+    setTimeout(listo, 260);
+  }
+
+  // ---------- Avance ----------
+  function ir(i) {
+    i = Math.max(0, Math.min(fotos.length - 1, i));
+    if (i === actual || ocupado) return;
+    history.replaceState(null, '', '#' + fotos[i].id);
+    if (quieto.matches) { actual = i; colocar(i); return; }
+    ocupado = true;
+    disparar(function () {
+      document.body.classList.add('moviendo');
+      var desde = pos, hasta = destino(i), saltos = Math.abs(i - actual), kf = [], dur;
+      kf = [{ transform: tr(desde) }, { transform: tr(desde + (hasta - desde) * .5), offset: .5 }, { transform: tr(hasta) }];
+      dur = 700 + 250 * saltos;
+      tira.animate(kf, { duration: dur, easing: 'cubic-bezier(.65,0,.35,1)' });
+      sonar('arrastre', dur);
+      actual = i; pos = hasta; tira.style.transform = tr(hasta);
+      U.forEach(function (u) { u.classList.remove('actual'); });
+      setTimeout(function () { document.body.classList.remove('moviendo'); marcar(i); ocupado = false; }, dur);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-ir]'); if (!a) return;
+    e.preventDefault(); ir(+a.dataset.ir);
+  });
+  addEventListener('keydown', function (e) {
+    if (e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); ir(actual + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); ir(actual - 1); }
+  });
+  // en móvil, deslizar hacia arriba o abajo
+  var y0 = null;
+  cr.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+  cr.addEventListener('touchend', function (e) {
+    if (y0 == null) return;
+    var d = y0 - e.changedTouches[0].clientY, el = e.target.closest('.cr-dentro'); y0 = null;
+    if (Math.abs(d) <= 50) return;
+    // si la foto tiene más contenido, primero se lee entero y luego avanza la película
+    if (el && el.scrollHeight > el.clientHeight + 2) {
+      if (d > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 2) return;
+      if (d < 0 && el.scrollTop > 2) return;
+    }
+    ir(actual + (d > 0 ? 1 : -1));
+  });
+
+  // Sonido: activado por defecto, con botón en la barra para quitarlo
+  var bSon = document.getElementById('sonido');
+  function ponerSonido(si) {
+    sonidoActivo = si;
+    bSon.setAttribute('aria-pressed', si);
+    bSon.innerHTML = '♪<span class="tema-txt">' + (si ? ' Sonido' : ' Sin sonido') + '</span>';
+    bSon.setAttribute('aria-label', si ? 'Quitar el sonido' : 'Activar el sonido');
+    bSon.title = si ? 'Quitar el sonido' : 'Activar el sonido';
+  }
+  bSon.onclick = function () { ponerSonido(!sonidoActivo); if (sonidoActivo) sonar('disparo'); };
+  ponerSonido(true);
+
+  // Tema claro / oscuro: el visitante elige con el botón de la barra
+  var bTema = document.getElementById('tema');
+  function ponerTema(claro, guardar) {
+    document.body.classList.toggle('claro', claro);
+    bTema.innerHTML = claro ? '☾<span class="tema-txt"> Oscuro</span>' : '☀︎<span class="tema-txt"> Claro</span>';
+    bTema.setAttribute('aria-label', claro ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    bTema.title = claro ? 'Tema oscuro' : 'Tema claro';
+  }
+  bTema.onclick = function () { ponerTema(!document.body.classList.contains('claro')); };
+  try { localStorage.removeItem('tema'); } catch (e) {}
+  ponerTema(false, false);   // siempre abre en oscuro; el claro es para quien lo elija en esa visita
+
+
+  var ini = fotos.findIndex(function (f) { return '#' + f.id === location.hash; });
+  actual = ini > 0 ? ini : 0;
+  montar();
+
+  // Escaneo al cargar: la barra dice «escaneando…» mientras la línea recorre la primera foto
+  var estado = document.getElementById('fg-status'), escaneo = document.getElementById('fg-escaneo');
+  if (estado && escaneo && !quieto.matches && actual === 0) {
+    var textoEstado = estado.textContent;
+    estado.textContent = 'escaneando…';
+    escaneo.classList.add('fg-run');
+    setTimeout(function () { estado.textContent = textoEstado; }, 2650);
+  }
+
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(montar, 120); });
+})();
