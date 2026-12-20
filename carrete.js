@@ -359,6 +359,18 @@
     }
     document.addEventListener('foto', function (e) { if (e.detail === 'contacto') setTimeout(contar, 500); });
     if (location.hash === '#contacto') setTimeout(contar, 800);
+    // Envío: con Formspree (data-formspree con el código del formulario) el mensaje llega directo al correo.
+    // Sin código, o si Formspree falla, se abre el correo del visitante con el mensaje ya escrito.
+    var CORREO = /[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}/i, pendiente = [];
+    function responder(texto, luego2) {
+      escribiendo(function () {
+        var r = document.createElement('li'); r.className = 'de-pablo'; r.textContent = texto; msgs.appendChild(r);
+        if (luego2) luego2();
+      }, 900);
+    }
+    function abrirCorreo(txt) {
+      location.href = 'mailto:' + form.dataset.correo + '?subject=' + encodeURIComponent(form.dataset.asunto) + '&body=' + encodeURIComponent(txt);
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var txt = campo.value.trim(); if (!txt) { campo.focus(); return; }
@@ -369,12 +381,22 @@
       parado = false;
       var yo = document.createElement('li'); yo.className = 'de-visita'; yo.textContent = txt; msgs.appendChild(yo); bajar();
       campo.value = '';
-      escribiendo(function () {
-        var r = document.createElement('li'); r.className = 'de-pablo'; r.textContent = form.dataset.respuesta; msgs.appendChild(r);
-        setTimeout(function () {
-          location.href = 'mailto:' + form.dataset.correo + '?subject=' + encodeURIComponent(form.dataset.asunto) + '&body=' + encodeURIComponent(txt);
-        }, 700);
-      }, 900);
+      pendiente.push(txt);
+      var todo = pendiente.join('\n\n'), id = form.dataset.formspree;
+      if (!id) return responder(form.dataset.respuesta, function () { setTimeout(function () { abrirCorreo(todo); }, 700); pendiente = []; });
+      var correo = (todo.match(CORREO) || [])[0];
+      if (!correo) return responder(form.dataset.pideCorreo);   // sin correo no se puede responder: se pide y se espera
+      form.classList.add('enviando');
+      fetch('https://formspree.io/f/' + id, {
+        method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: correo, _replyto: correo, _subject: form.dataset.asunto, mensaje: todo, idioma: EN ? 'en' : 'es' })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        pendiente = [];
+        responder(form.dataset.recibido);
+      }).catch(function () {
+        responder(form.dataset.respuesta, function () { setTimeout(function () { abrirCorreo(todo); }, 700); pendiente = []; });
+      }).then(function () { form.classList.remove('enviando'); });
     });
   })();
 
