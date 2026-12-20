@@ -13,6 +13,13 @@
   var PAD = U.indexOf(fotos[0]);
   // Decidido en el probador del carrete (20 dic): avance suave, obturador + flash y sonido de réflex de palanca
   var sonidoActivo = true;
+  // Textos de la interfaz según el idioma de la página (<html lang="en"> en /en/)
+  var EN = document.documentElement.lang === 'en';
+  var TX = EN
+    ? { son: ' Sound', sinSon: ' No sound', quitarSon: 'Turn sound off', ponerSon: 'Turn sound on', claro: ' Light', oscuro: ' Dark',
+        aOscuro: 'Switch to dark theme', aClaro: 'Switch to light theme', tOscuro: 'Dark theme', tClaro: 'Light theme', escaneando: 'scanning…', saludo: 'Hi, I’m Pablo.' }
+    : { son: ' Sonido', sinSon: ' Sin sonido', quitarSon: 'Quitar el sonido', ponerSon: 'Activar el sonido', claro: ' Claro', oscuro: ' Oscuro',
+        aOscuro: 'Cambiar a tema oscuro', aClaro: 'Cambiar a tema claro', tOscuro: 'Tema oscuro', tClaro: 'Tema claro', escaneando: 'escaneando…', saludo: 'Hola, me llamo Pablo.' };
   var actual = 0, pos = 0, ocupado = false;
 
   // Perforaciones y rótulos de cada tramo, como en la portada de antes
@@ -176,9 +183,9 @@
   function ponerSonido(si) {
     sonidoActivo = si;
     bSon.setAttribute('aria-pressed', si);
-    bSon.innerHTML = '♪<span class="tema-txt">' + (si ? ' Sonido' : ' Sin sonido') + '</span>';
-    bSon.setAttribute('aria-label', si ? 'Quitar el sonido' : 'Activar el sonido');
-    bSon.title = si ? 'Quitar el sonido' : 'Activar el sonido';
+    bSon.innerHTML = '♪<span class="tema-txt">' + (si ? TX.son : TX.sinSon) + '</span>';
+    bSon.setAttribute('aria-label', si ? TX.quitarSon : TX.ponerSon);
+    bSon.title = si ? TX.quitarSon : TX.ponerSon;
   }
   bSon.onclick = function () { ponerSonido(!sonidoActivo); if (sonidoActivo) sonar('disparo'); };
   ponerSonido(true);
@@ -187,9 +194,9 @@
   var bTema = document.getElementById('tema');
   function ponerTema(claro, guardar) {
     document.body.classList.toggle('claro', claro);
-    bTema.innerHTML = claro ? '☾<span class="tema-txt"> Oscuro</span>' : '☀︎<span class="tema-txt"> Claro</span>';
-    bTema.setAttribute('aria-label', claro ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
-    bTema.title = claro ? 'Tema oscuro' : 'Tema claro';
+    bTema.innerHTML = claro ? '☾<span class="tema-txt">' + TX.oscuro + '</span>' : '☀︎<span class="tema-txt">' + TX.claro + '</span>';
+    bTema.setAttribute('aria-label', claro ? TX.aOscuro : TX.aClaro);
+    bTema.title = claro ? TX.tOscuro : TX.tClaro;
   }
   bTema.onclick = function () { ponerTema(!document.body.classList.contains('claro')); };
   try { localStorage.removeItem('tema'); } catch (e) {}
@@ -204,7 +211,7 @@
   var estado = document.getElementById('fg-status'), escaneo = document.getElementById('fg-escaneo');
   if (estado && escaneo && !quieto.matches && actual === 0) {
     var textoEstado = estado.textContent;
-    estado.textContent = 'escaneando…';
+    estado.textContent = TX.escaneando;
     escaneo.classList.add('fg-run');
     setTimeout(function () { estado.textContent = textoEstado; }, 2650);
   }
@@ -285,7 +292,7 @@
     // al terminar el escaneo se despierta, y un momento después empieza a hablar
     var despertar = setTimeout(function () { if (window.avatarDuerme) window.avatarDuerme(false); }, 2650);
     timer = setTimeout(function () {
-      escribir(h1, 'Hola, me llamo Pablo.', true, function () {
+      escribir(h1, TX.saludo, true, function () {
         escribir(h1, h1.dataset.full, false, function () {
           fijar(h1);
           if (!sub) return terminar();

@@ -347,3 +347,7 @@ body.claro .fx-visor span { color: rgba(0,0,0,.6); }
   .fx-visor span { bottom: 18px; font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .fx-polvo { animation: none; } }
+
+/* Selector de idioma en la barra (ES / EN) */
+.fg-bar__lang { display: inline-grid; place-items: center; height: 30px; padding: 0 9px !important; border: 1px solid currentColor; border-radius: 15px; font-size: 11px; letter-spacing: .06em; opacity: .85; }
+.fg-bar__lang:hover { opacity: 1; }

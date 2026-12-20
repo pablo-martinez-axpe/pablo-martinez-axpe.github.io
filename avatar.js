@@ -276,7 +276,8 @@
   mute.addEventListener('click', function () {
     muted = !muted;
     mute.setAttribute('aria-pressed', muted);
-    mute.textContent = muted ? '♪ Activar sonido' : '♪ Silenciar';
+    var en = document.documentElement.lang === 'en';
+    mute.textContent = muted ? (en ? '♪ Unmute' : '♪ Activar sonido') : (en ? '♪ Mute' : '♪ Silenciar');
     if (master) master.gain.value = muted ? 0 : 0.35;
   });
 })();
