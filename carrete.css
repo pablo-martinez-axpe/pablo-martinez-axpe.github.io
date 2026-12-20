@@ -314,3 +314,36 @@ body.claro .cr-pantalla { background: #2a231d; }
 .cr-sub { font-size: 19px; max-width: 640px; }
 @media (max-height: 760px) and (min-width: 701px) { .cr-sub { font-size: 17px; } }
 @media (max-width: 700px) { .cr-sub { font-size: 15px; } }
+
+/* ---------- Fondo de la portada (elegido en el probador de fondos, 20 dic) ----------
+   Velado muy sobrio, polvo de escáner por detrás del contenido, viñeteado
+   y visor de cámara: esquinas de encuadre y datos de exposición. */
+.fg-velo { animation: fx-respira-suave 7s ease-in-out infinite; }
+.fg-velo--b { animation-delay: -3.5s; }
+@keyframes fx-respira-suave { 0%, 100% { opacity: .1; transform: scale(.95); } 50% { opacity: .22; transform: scale(1.05); } }
+.fx { position: absolute; inset: 0; pointer-events: none; }
+.fx-encima { z-index: 5; }
+.fx-polvo { background-size: 100% 100%; mix-blend-mode: screen; opacity: .22; animation: fx-tiembla .5s steps(2) infinite; }
+@keyframes fx-tiembla { 50% { transform: translate(1px, -1px); } }
+body.claro .fx-polvo { mix-blend-mode: multiply; filter: invert(1); opacity: .2; }
+.fx-vineta { background: radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(0,0,0,.6) 100%); }
+body.claro .fx-vineta { background: radial-gradient(ellipse at 50% 48%, transparent 55%, rgba(80,60,30,.22) 100%); }
+.fx-visor i { position: absolute; width: 28px; height: 28px; border: 0 solid rgba(255,255,255,.55); }
+.fx-visor i:nth-child(1) { top: 22px; left: 22px; border-width: 2px 0 0 2px; }
+.fx-visor i:nth-child(2) { top: 22px; right: 22px; border-width: 2px 2px 0 0; }
+.fx-visor i:nth-child(3) { bottom: 22px; left: 22px; border-width: 0 0 2px 2px; }
+.fx-visor i:nth-child(4) { bottom: 22px; right: 22px; border-width: 0 2px 2px 0; }
+.fx-visor span { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; font: 500 12px/1 var(--fg-mono); color: rgba(255,255,255,.7); letter-spacing: .06em; white-space: pre; }
+.fx-visor em { font-style: normal; color: var(--fg-tinta); }
+.fx-visor b { font-weight: 500; }
+body.claro .fx-visor i { border-color: rgba(0,0,0,.4); }
+body.claro .fx-visor span { color: rgba(0,0,0,.6); }
+@media (max-width: 700px) {
+  .fx-visor i { width: 20px; height: 20px; }
+  .fx-visor i:nth-child(1), .fx-visor i:nth-child(2) { top: 14px; }
+  .fx-visor i:nth-child(3), .fx-visor i:nth-child(4) { bottom: 14px; }
+  .fx-visor i:nth-child(1), .fx-visor i:nth-child(3) { left: 14px; }
+  .fx-visor i:nth-child(2), .fx-visor i:nth-child(4) { right: 14px; }
+  .fx-visor span { bottom: 18px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-polvo { animation: none; } }

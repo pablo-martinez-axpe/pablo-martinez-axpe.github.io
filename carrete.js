@@ -300,5 +300,27 @@
     addEventListener('keydown', function (e) { if (/^Arrow/.test(e.key)) terminar(); });
   })();
 
+  // Fondo de la portada: polvo de escáner dibujado una vez, y el total de fotos en el visor
+  (function () {
+    var polvo = document.querySelector('.fx-polvo');
+    if (polvo) {
+      var c = document.createElement('canvas'); c.width = 1400; c.height = 800;
+      var x = c.getContext('2d'), r = 7;
+      function az() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
+      x.fillStyle = '#fff';
+      for (var i = 0; i < 260; i++) { x.globalAlpha = .25 + az() * .6; x.beginPath(); x.arc(az() * 1400, az() * 800, az() < .9 ? az() * 1.3 + .3 : az() * 3 + 1.5, 0, 7); x.fill(); }
+      x.strokeStyle = '#fff'; x.lineCap = 'round';
+      for (var k = 0; k < 6; k++) {
+        x.globalAlpha = .3 + az() * .3; x.lineWidth = .5 + az() * .5; x.beginPath();
+        var px = az() * 1400, py = az() * 800; x.moveTo(px, py);
+        x.bezierCurveTo(px + (az() - .5) * 60, py + (az() - .5) * 60, px + (az() - .5) * 90, py + (az() - .5) * 90, px + (az() - .5) * 120, py + (az() - .5) * 120); x.stroke();
+      }
+      x.globalAlpha = .18; x.lineWidth = .7; x.beginPath(); x.moveTo(930, 0); x.lineTo(940, 800); x.stroke();
+      polvo.style.backgroundImage = 'url(' + c.toDataURL() + ')';
+    }
+    var num = document.querySelector('.fx-visor-num');
+    if (num) num.textContent = '1/' + fotos.length;
+  })();
+
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(montar, 120); });
 })();
