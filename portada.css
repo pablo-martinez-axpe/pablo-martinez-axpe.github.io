@@ -55,50 +55,9 @@
 .fg-bar__mute[hidden] { display: none; }
 
 .fg-bar :focus-visible,
-.fg :focus-visible { outline-color: var(--fg-tinta); }
+.cr :focus-visible { outline-color: var(--fg-tinta); }
 
 /* ---------- El fotograma ---------- */
-
-.fg {
-  position: relative;
-  height: calc(100svh - 44px);
-  min-height: 620px;
-  background: var(--fg-base);
-  color: var(--fg-texto);
-  font-family: var(--fg-mono);
-  overflow: hidden;
-}
-
-.fg-perfs {
-  position: absolute;
-  left: 0; right: 0;
-  height: 14px;
-  display: flex;
-  justify-content: space-around;
-}
-.fg-perfs i { flex: none; width: 22px; height: 14px; border-radius: 3px; background: var(--fg-perfo); }
-.fg-perfs--a { top: 12px; }
-.fg-perfs--b { bottom: 24px; }
-
-.fg-rebate {
-  position: absolute;
-  left: 40px; right: 40px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  line-height: 1;
-  color: var(--fg-tinta);
-}
-.fg-rebate--a { top: 34px; }
-.fg-rebate--b { bottom: 46px; }
-
-.fg-ventana {
-  position: absolute;
-  top: 56px; bottom: 64px; left: 24px; right: 24px;
-  border-radius: 14px;
-  background: var(--fg-ventana);
-  overflow: hidden;
-}
 
 /* Velado de luz: dos manchas que respiran */
 .fg-velo {
@@ -124,25 +83,6 @@
   50%      { opacity: 1;   transform: scale(1.35); }
 }
 
-.fg-contenido {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  padding: 28px;
-  text-align: center;
-}
-
-.fg h1 {
-  max-width: 680px;
-  font-size: clamp(16px, 1.6vw, 22px);
-  line-height: 1.35;
-  font-weight: 500;
-  color: var(--fg-texto);
-}
 .fg-cred { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--fg-suave); }
 .fg-estado-movil { display: none; }
 
@@ -323,8 +263,8 @@
 
 @media (max-height: 760px) and (min-width: 701px) {
   .av { height: 26svh; }
-  .fg-contenido { gap: 12px; padding: 20px; }
-  .fg h1 { font-size: 18px; }
+  
+  
 }
 
 /* ---------- Móvil: la película corre en vertical ---------- */
@@ -334,20 +274,20 @@
   .fg-bar__nav { gap: 14px; }
   .fg-bar__status, .fg-bar__clock { display: none; }
 
-  .fg-perfs { top: 12px; bottom: 12px; height: auto; width: 14px; flex-direction: column; }
-  .fg-perfs i { width: 14px; height: 20px; }
-  .fg-perfs--a { left: 7px; right: auto; }
-  .fg-perfs--b { right: 7px; left: auto; }
-  .fg-rebate--a { top: 14px; left: 32px; right: 32px; font-size: 11px; }
-  .fg-rebate--a span:last-child, .fg-rebate--b { display: none; }
-  .fg-ventana { top: 34px; bottom: 14px; left: 30px; right: 30px; }
+  
+  
+  
+  
+  
+  
+  
   .fg-velo--a { width: 100vw; height: 100vw; left: -40vw; top: -12vh; }
   .fg-velo--b { width: 80vw; height: 80vw; }
 
-  .fg-contenido { gap: 14px; padding: 18px; }
+  
   .av { height: min(28svh, 230px); }
   .av-bocadillo { left: 42%; top: -6%; padding: 8px 10px; font-size: 12px; }
-  .fg h1 { font-size: 16px; }
+  
   .fg-cred { font-size: 11px; }
   .fg-estado-movil { display: block; margin-top: 8px; font-size: 11px; color: var(--fg-tinta); }
   .fg-proyectos { gap: 30px; }
