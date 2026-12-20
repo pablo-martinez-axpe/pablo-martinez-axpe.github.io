@@ -6,9 +6,9 @@
    ========================================================= */
 
 :root {
-  --fg-tinta:  #E8912F;   /* naranja película: rotulación y estado */
-  --fg-velo-1: #E2531B;
-  --fg-velo-2: #F3A33A;
+  --fg-tinta:  #F0A52C;   /* ámbar película: rotulación y estado */
+  --fg-velo-1: #E8892A;
+  --fg-velo-2: #F7C84A;
   --fg-base:   #0f0d0b;   /* el borde de la película */
   --fg-ventana:#1e1a17;
   --fg-perfo:  #2b2622;
@@ -105,13 +105,13 @@
 .fg-monitor {
   width: 80px; height: 62px;
   border-radius: 15px;
-  background: rgba(232, 145, 47, .22);
-  border: 1px solid rgba(232, 145, 47, .5);
+  background: rgba(240, 165, 44, .22);
+  border: 1px solid rgba(240, 165, 44, .5);
   display: flex; align-items: center; justify-content: center;
   transition: transform .2s;
 }
 .fg-monitor span { width: 58px; height: 40px; border-radius: 8px; background: #3a322b; }
-.fg-pie { width: 24px; height: 6px; border-radius: 2px; background: rgba(232, 145, 47, .22); margin-top: -4px; }
+.fg-pie { width: 24px; height: 6px; border-radius: 2px; background: rgba(240, 165, 44, .22); margin-top: -4px; }
 .fg-nombre { display: block; width: 100%; max-width: 100%; }
 .fg-proyectos a:hover .fg-monitor,
 .fg-proyectos a:focus-visible .fg-monitor { transform: translateY(-4px); }
