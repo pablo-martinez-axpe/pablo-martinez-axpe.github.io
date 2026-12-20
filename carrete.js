@@ -226,7 +226,11 @@
     if (pantallas) pantallas.classList.add('apagadas');
     function encender() {
       if (!pantallas || !pantallas.classList.contains('apagadas')) return;
-      [].forEach.call(pantallas.children, function (li, n) { li.style.animationDelay = (n * 180) + 'ms'; li.classList.add('glitch'); });
+      [].forEach.call(pantallas.children, function (li, n) {
+        li.style.animationDelay = (n * 180) + 'ms'; li.classList.add('glitch');
+        // al acabar se quita el efecto, para que no recorte la pantalla al pasar el ratón
+        li.addEventListener('animationend', function fin(e) { if (e.target !== li) return; li.classList.remove('glitch'); li.style.animationDelay = ''; li.removeEventListener('animationend', fin); });
+      });
       pantallas.classList.remove('apagadas');
       setTimeout(function () { if (window.avatarMuestraBocadillo) window.avatarMuestraBocadillo(); }, 1600);
     }

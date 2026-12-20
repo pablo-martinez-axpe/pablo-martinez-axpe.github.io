@@ -27,7 +27,7 @@
   <div class="fg-cinta" aria-hidden="true"><div class="fg-cinta__in"><span>Máster en Experiencia de Usuario (UX) · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario (UX) · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario (UX) · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario (UX) · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;</span><span>Máster en Experiencia de Usuario (UX) · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario (UX) · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario (UX) · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Máster en Experiencia de Usuario (UX) · UDIT&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;Ingeniero Informático · Deusto&nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;</span></div></div>
   <span class="fg-bar__sp"></span>
   <button type="button" class="fg-bar__mute" id="mute" aria-pressed="false" hidden>♪ Silenciar</button>
-  <span class="fg-bar__status" id="fg-status">Buscando prácticas de UX · enero–junio 2027</span>
+  <span class="fg-bar__status" id="fg-status">Buscando prácticas de UX</span>
   <div class="fg-bar__botones">
     <button type="button" class="tema" id="sonido" aria-pressed="true">♪ Sonido</button>
     <button type="button" class="tema" id="tema" aria-pressed="false">☀︎ Claro</button>
@@ -66,7 +66,7 @@
             <h1>Diseño sabiendo cómo se construye.</h1>
             <p class="cr-sub">Pienso en quien usa cada herramienta, con la mirada de quien antes las programaba.</p>
             <p class="fg-cred">Máster en Experiencia de Usuario (UX) · UDIT<br>Ingeniero Informático · Deusto</p>
-            <p class="fg-estado-movil">Buscando prácticas de UX · enero–junio 2027</p>
+            <p class="fg-estado-movil">Buscando prácticas de UX</p>
           </div>
           <ul class="fg-proyectos" aria-label="Proyectos">
             <li><a href="#proyectos" data-ir="1"><span class="fg-monitor" aria-hidden="true"><span></span></span><span class="fg-pie" aria-hidden="true"></span><span class="fg-nombre">Setsuna Studio</span></a></li>
@@ -78,15 +78,40 @@
       </div>
     </section>
 
-    <!-- Foto 2 · Proyectos (provisional: aquí irá la hoja de contactos) -->
+    <!-- Foto 2 · Proyectos: todos los proyectos, cada uno en su pantalla -->
     <section class="cr-u" id="proyectos" aria-label="Proyectos" data-foto="1">
       <div class="cr-foto"><div class="cr-dentro">
-        <h2>Proyectos</h2>
-        <p class="cr-intro">Tres proyectos en marcha. Esto es lo que hay ahora mismo.</p>
-        <ul class="cr-lista">
-          <li><b>Setsuna Studio</b><span>Marca y línea de producto para un laboratorio de fotografía analógica: del nombre al troquel de las cajas.</span><small>Marca · Packaging</small></li>
-          <li><b>Mudarse en Madrid</b><span>Investigación sobre las barreras que encuentra quien llega nuevo a Madrid para alquilar y asentarse.</span><small>Investigación · Reto de máster</small><em>Investigación en curso · resultados en enero de 2027</em></li>
-          <li><b>Reto climático</b><span>Cómo se adaptan las ciudades y quienes viven en ellas a los efectos del cambio climático.</span><small>Diseño de interacción · Reto de máster</small><em>Proyecto en curso · arranca en noviembre de 2026</em></li>
+        <div class="cr-hoja-cab">
+          <h2>Proyectos</h2>
+        </div>
+        <!-- Cada proyecto va en una pantalla como las de la portada. Para añadir uno, copia un <li>.
+             Los que aún no tienen imagen muestran una pantalla de terminal con su estado.
+             El enlace irá a la página del proyecto (data-pagina). -->
+        <ul class="cr-hoja">
+          <li>
+            <a class="cr-ficha" href="#proyectos" data-pagina="proyectos/setsuna-studio.html">
+              <span class="cr-crt" aria-hidden="true"><span class="cr-pantalla"><img src="imagenes/02-setsuna-tres-carretes-1280.avif" width="1280" height="720" alt="" loading="lazy"></span></span><span class="cr-soporte" aria-hidden="true"></span>
+              <b>Setsuna Studio</b>
+              <span class="cr-linea">Marca y línea de producto para un laboratorio de fotografía analógica: del nombre al troquel de las cajas.</span>
+              <small>Marca · Packaging</small>
+            </a>
+          </li>
+          <li>
+            <a class="cr-ficha" href="#proyectos" data-pagina="proyectos/mudarse-en-madrid.html">
+              <span class="cr-crt" aria-hidden="true"><span class="cr-pantalla"><span class="cr-term">C:\&gt; mudarse_madrid.exe<br>Investigación en curso…<br>Resultados: 01/2027<br><i class="cr-cursor">_</i></span></span></span><span class="cr-soporte" aria-hidden="true"></span>
+              <b>Mudarse en Madrid</b>
+              <span class="cr-linea">Investigación sobre las barreras que encuentra quien llega nuevo a Madrid para alquilar y asentarse.</span>
+              <small>Investigación · Reto de máster</small>
+            </a>
+          </li>
+          <li>
+            <a class="cr-ficha" href="#proyectos" data-pagina="proyectos/reto-climatico.html">
+              <span class="cr-crt" aria-hidden="true"><span class="cr-pantalla"><span class="cr-term">C:\&gt; reto_climatico.exe<br>Proyecto en curso…<br>Cargando datos<br><i class="cr-cursor">_</i></span></span></span><span class="cr-soporte" aria-hidden="true"></span>
+              <b>Reto climático</b>
+              <span class="cr-linea">Cómo se adaptan las ciudades y quienes viven en ellas a los efectos del cambio climático.</span>
+              <small>Diseño de interacción · Reto de máster</small>
+            </a>
+          </li>
         </ul>
       </div></div>
     </section>
