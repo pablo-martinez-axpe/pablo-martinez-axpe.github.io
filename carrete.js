@@ -89,6 +89,8 @@
     U[PAD + i].classList.add('actual');
     fotos.forEach(function (f, k) { f.inert = k !== i; });
     [].forEach.call(document.querySelectorAll('.fg-bar__nav a'), function (a) { a.setAttribute('aria-current', +a.dataset.ir === i); });
+    // aviso para quien quiera saber qué foto se ve (el chat de contacto, por ejemplo)
+    document.dispatchEvent(new CustomEvent('foto', { detail: fotos[i].id }));
   }
   function colocar(i, animar) { pos = destino(i); tira.style.transform = tr(pos); marcar(i); }
 
@@ -327,6 +329,53 @@
     }
     var num = document.querySelector('.fx-visor-num');
     if (num) num.textContent = '1/' + fotos.length;
+  })();
+
+  // ---------- Chat de contacto ----------
+  // Los mensajes de Pablo aparecen uno a uno, con «escribiendo…», la primera vez que se llega a Contacto.
+  // Al enviar, como la web no tiene servidor, se abre el correo del visitante con el mensaje ya escrito.
+  (function () {
+    var chat = document.querySelector('.chat'); if (!chat) return;
+    var msgs = chat.querySelector('.chat-msgs'), form = chat.querySelector('.chat-form'), campo = form.querySelector('input');
+    var hora = chat.querySelector('.chat-hora time');
+    if (hora) { var d = new Date(); hora.textContent = d.toLocaleTimeString(EN ? 'en-GB' : 'es-ES', { hour: '2-digit', minute: '2-digit' }); }
+    var deP = [].slice.call(msgs.querySelectorAll('.de-pablo')), visto = false, relojes = [], parado = false;
+    function luego(f, ms) { relojes.push(setTimeout(f, ms)); }
+    function bajar() { msgs.scrollTop = msgs.scrollHeight; }
+    function escribiendo(siguiente, ms) {
+      var e = document.createElement('li'); e.className = 'de-pablo chat-escribe'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<i></i><i></i><i></i>';
+      msgs.appendChild(e); bajar();
+      luego(function () { e.remove(); if (!parado) siguiente(); bajar(); }, ms);
+    }
+    if (!quieto.matches) deP.forEach(function (m) { m.hidden = true; });
+    function contar() {
+      if (visto || quieto.matches) return; visto = true;
+      var k = 0;
+      (function sig() {
+        if (k >= deP.length) return;
+        var m = deP[k++];
+        escribiendo(function () { m.hidden = false; msgs.appendChild(m); luego(sig, 350); }, k === 1 ? 900 : 1100);
+      })();
+    }
+    document.addEventListener('foto', function (e) { if (e.detail === 'contacto') setTimeout(contar, 500); });
+    if (location.hash === '#contacto') setTimeout(contar, 800);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var txt = campo.value.trim(); if (!txt) { campo.focus(); return; }
+      // si aún estaba presentándose, se termina de golpe y en orden antes del mensaje del visitante
+      parado = true; visto = true; relojes.forEach(clearTimeout); relojes = [];
+      [].forEach.call(msgs.querySelectorAll('.chat-escribe'), function (x) { x.remove(); });
+      deP.forEach(function (m) { if (m.hidden) { m.hidden = false; msgs.appendChild(m); } });
+      parado = false;
+      var yo = document.createElement('li'); yo.className = 'de-visita'; yo.textContent = txt; msgs.appendChild(yo); bajar();
+      campo.value = '';
+      escribiendo(function () {
+        var r = document.createElement('li'); r.className = 'de-pablo'; r.textContent = form.dataset.respuesta; msgs.appendChild(r);
+        setTimeout(function () {
+          location.href = 'mailto:' + form.dataset.correo + '?subject=' + encodeURIComponent(form.dataset.asunto) + '&body=' + encodeURIComponent(txt);
+        }, 700);
+      }, 900);
+    });
   })();
 
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(montar, 120); });

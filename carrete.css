@@ -351,3 +351,43 @@ body.claro .fx-visor span { color: rgba(0,0,0,.6); }
 /* Selector de idioma en la barra (ES / EN) */
 .fg-bar__lang { display: inline-grid; place-items: center; height: 30px; padding: 0 9px !important; border: 1px solid currentColor; border-radius: 15px; font-size: 11px; letter-spacing: .06em; opacity: .85; }
 .fg-bar__lang:hover { opacity: 1; }
+
+/* ---------- Contacto: una conversación (idea de dayeon.design, con la estética de la web) ---------- */
+.cr-contacto-cab { text-align: center; }
+.cr-contacto-cab p { margin-top: 6px !important; font-size: 15px; color: var(--fg-suave); }
+.chat { width: 100%; max-width: 540px; height: min(470px, 62vh); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; text-align: left;
+  background: #24201c; border: 1px solid rgba(240,165,44,.28); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+.chat-cab { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 0 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.chat-cara { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: #3a322b; }
+.chat-cara img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.35); }
+.chat-cab b { font-size: 13px; font-weight: 500; }
+.chat-cab small { font-size: 11px; color: var(--fg-tinta); }
+.chat-msgs { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; scroll-behavior: smooth; }
+.chat-msgs li { max-width: 78%; padding: 9px 14px; border-radius: 18px; font: 400 14.5px/1.4 "Poppins", system-ui, sans-serif; animation: chat-entra .25s ease-out; }
+.chat-msgs li[hidden] { display: none; }
+.chat-hora { align-self: center; max-width: none !important; padding: 2px 0 8px !important; font-family: var(--fg-mono) !important; font-size: 11px !important; color: var(--fg-gris); animation: none !important; }
+.de-pablo { align-self: flex-start; background: #3a332d; color: var(--fg-texto); border-bottom-left-radius: 6px !important; }
+.de-visita { align-self: flex-end; background: var(--fg-tinta); color: #1a1714; border-bottom-right-radius: 6px !important; }
+.chat-escribe { display: flex; gap: 4px; padding: 13px 14px !important; }
+.chat-escribe i { width: 7px; height: 7px; border-radius: 50%; background: var(--fg-gris); animation: chat-punto 1s ease-in-out infinite; }
+.chat-escribe i:nth-child(2) { animation-delay: .15s; } .chat-escribe i:nth-child(3) { animation-delay: .3s; }
+@keyframes chat-punto { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+@keyframes chat-entra { from { opacity: 0; transform: translateY(6px); } }
+.chat-form { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid rgba(255,255,255,.08); }
+.chat-form input { flex: 1; min-width: 0; height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.25); color: var(--fg-texto); font: 400 14px "Poppins", system-ui, sans-serif; }
+.chat-form input::placeholder { color: var(--fg-gris); }
+.chat-form input:focus { outline: 2px solid var(--fg-tinta); outline-offset: 1px; }
+.chat-form button { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--fg-tinta); color: #1a1714; font-size: 17px; cursor: pointer; }
+.chat-form button:hover { filter: brightness(1.08); }
+.cr .chat ~ .cr-enlaces { margin-top: 18px; }
+body.claro .chat { background: #fffdf9; border-color: rgba(134,91,0,.28); box-shadow: 0 14px 30px rgba(60,40,20,.12); }
+body.claro .chat-cab, body.claro .chat-form { border-color: rgba(0,0,0,.08); }
+body.claro .de-pablo { background: #efe9e0; color: #1a1714; }
+body.claro .chat-form input { background: #fff; border-color: rgba(0,0,0,.15); color: #1a1714; }
+@media (max-width: 700px) {
+  .chat { height: min(430px, 58svh); border-radius: 18px; }
+  .chat-msgs li { font-size: 13.5px; max-width: 86%; }
+  .cr-contacto-cab p { font-size: 13px; }
+}
+@media (max-height: 760px) and (min-width: 701px) { .chat { height: 380px; } }
+@media (prefers-reduced-motion: reduce) { .chat-msgs li, .chat-escribe i { animation: none; } }
