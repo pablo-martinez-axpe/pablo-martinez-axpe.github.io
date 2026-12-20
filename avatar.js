@@ -78,6 +78,8 @@
   window.avatarMira = function (x, y, ms) {
     if (reduce) return;
     aim(x, y); lastMove = performance.now(); holdUntil = lastMove + (ms || 1200); bloqueo = holdUntil;
+    // y mientras tanto, sin sonrisa aunque el cursor esté cerca
+    if (near) { near = false; setSmile(false); }
   };
   // Si el cursor sale de la ventana, empieza a mirar a su aire enseguida
   document.addEventListener('mouseleave', function () { if (bloqueada()) return; lastMove = -1e9; nextIdle = 0; });
