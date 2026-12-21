@@ -89,6 +89,9 @@
     U[PAD + i].classList.add('actual');
     fotos.forEach(function (f, k) { f.inert = k !== i; });
     [].forEach.call(document.querySelectorAll('.fg-bar__nav a'), function (a) { a.setAttribute('aria-current', +a.dataset.ir === i); });
+    var bA = document.getElementById('cr-ant'), bS = document.getElementById('cr-sig');
+    if (bA) bA.disabled = i === 0;
+    if (bS) bS.disabled = i === fotos.length - 1;
     // aviso para quien quiera saber qué foto se ve (el chat de contacto, por ejemplo)
     document.dispatchEvent(new CustomEvent('foto', { detail: fotos[i].id }));
   }
@@ -162,9 +165,31 @@
   });
   addEventListener('keydown', function (e) {
     if (e.target.closest('input,textarea,select')) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); ir(actual + 1); }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); ir(actual - 1); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.target.closest('button,a'))) { e.preventDefault(); ir(actual + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); ir(actual - 1); }
   });
+  // Flechas en pantalla
+  [['cr-ant', -1], ['cr-sig', 1]].forEach(function (p) {
+    var b = document.getElementById(p[0]); if (b) b.addEventListener('click', function () { ir(actual + p[1]); });
+  });
+  // Rueda del ratón o panel táctil: un gesto = una foto. Mientras la película avanza, y durante
+  // la inercia del panel táctil, se ignoran los gestos para no saltar dos fotos de golpe.
+  // Si el ratón está sobre algo que tiene su propio scroll (el chat, por ejemplo), primero se mueve eso.
+  var acum = 0, ruedaHasta = 0;
+  addEventListener('wheel', function (e) {
+    if (e.ctrlKey || movil.matches) return;              // zoom con el panel táctil, o móvil (ahí se desliza)
+    var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (e.deltaMode === 1) d *= 16;
+    var el = e.target.closest && e.target.closest('.chat-msgs, .cr-dentro');
+    if (el && el.scrollHeight > el.clientHeight + 2) {
+      if ((d > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 2) || (d < 0 && el.scrollTop > 2)) return;
+    }
+    e.preventDefault();
+    var ahora = performance.now();
+    if (ocupado || ahora < ruedaHasta) { acum = 0; ruedaHasta = Math.max(ruedaHasta, ahora + 180); return; }
+    acum += d;
+    if (Math.abs(acum) > 40) { ir(actual + (acum > 0 ? 1 : -1)); acum = 0; ruedaHasta = ahora + 900; }
+  }, { passive: false });
   // en móvil, deslizar hacia arriba o abajo
   var y0 = null;
   cr.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
