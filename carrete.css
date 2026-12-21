@@ -414,3 +414,6 @@ html:not(.js) .cr-flecha { display: none; }
   .cr-flecha--sig { bottom: 50px; }
   .cr-flecha--ant:hover, .cr-flecha--sig:hover { transform: none; }
 }
+/* Que el gesto de dos dedos a izquierda/derecha del panel táctil pase de foto
+   en lugar de volver a la página anterior del navegador */
+html, body { overscroll-behavior: none; }
